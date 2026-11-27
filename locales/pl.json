@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Dodaj swoje Noxon",
+    "intro": "Radia w Twojej sieci są wykrywane automatycznie przez UPnP.",
+    "ip": "Adres IP",
+    "pin": "PIN",
+    "pin_hint": "PIN NetRemote (domyślnie 1234). W razie potrzeby zmień go i wyszukaj ponownie.",
+    "connect": "Połącz",
+    "found": "Znalezione radia",
+    "searching": "Wyszukiwanie…",
+    "none_found": "Nie znaleziono radia. Czy radio jest włączone i w tej samej sieci?",
+    "rescan": "Szukaj ponownie",
+    "manual": "Lub wpisz adres IP",
+    "add": "Dodaj",
+    "use": "Użyj",
+    "already": "już dodane",
+    "this_radio": "to radio",
+    "pin_needed": "wymagany inny PIN",
+    "no_ip": "Wpisz adres IP."
+  },
+  "error": {
+    "unreachable": "Radio jest nieosiągalne",
+    "wrong_pin": "Nieprawidłowy PIN",
+    "mode_not_supported": "To radio nie ma tego źródła",
+    "station_not_found": "Nie znaleziono stacji, uruchom wyszukiwanie DAB",
+    "other_radio": "To inne radio",
+    "preset_empty": "Ta ulubiona stacja jest pusta"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Ulubione",
+    "scan": "Szukaj",
+    "scanning": "Szukanie…",
+    "choose_station": "Wybierz stację…",
+    "off": "Wyłączone"
+  },
+  "settings": {
+    "title": "Dziennik",
+    "intro": "Co aplikacja robiła od uruchomienia, najnowsze na dole. Przechowywany tylko w pamięci, więc po ponownym uruchomieniu jest pusty.",
+    "enabled": "Prowadź dziennik",
+    "refresh": "Odśwież",
+    "copy": "Kopiuj",
+    "copied": "Skopiowano",
+    "clear": "Wyczyść",
+    "confirm_clear": "Wyczyścić dziennik?",
+    "empty": "Dziennik jest pusty.",
+    "size": "Użyto __size__ z __max__; najstarsze wiersze są usuwane automatycznie."
+  }
+}

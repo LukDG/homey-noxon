@@ -1,0 +1,96 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Source",
+    "nl": "Bron",
+    "de": "Quelle",
+    "fr": "Source",
+    "it": "Sorgente",
+    "sv": "Källa",
+    "no": "Kilde",
+    "es": "Fuente",
+    "da": "Kilde",
+    "ru": "Источник",
+    "pl": "Źródło",
+    "ko": "소스",
+    "ar": "المصدر"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/source.svg",
+  "values": [
+    {
+      "id": "ir",
+      "title": {
+        "en": "Internet radio",
+        "nl": "Internetradio",
+        "de": "Internetradio",
+        "fr": "Radio internet",
+        "it": "Radio internet",
+        "sv": "Internetradio",
+        "no": "Nettradio",
+        "es": "Radio por internet",
+        "da": "Netradio",
+        "ru": "Интернет-радио",
+        "pl": "Radio internetowe",
+        "ko": "인터넷 라디오",
+        "ar": "راديو الإنترنت"
+      }
+    },
+    {
+      "id": "music",
+      "title": {
+        "en": "Music player",
+        "nl": "Muziekspeler",
+        "de": "Musikplayer",
+        "fr": "Lecteur de musique",
+        "it": "Lettore musicale",
+        "sv": "Musikspelare",
+        "no": "Musikkspiller",
+        "es": "Reproductor de música",
+        "da": "Musikafspiller",
+        "ru": "Музыкальный плеер",
+        "pl": "Odtwarzacz muzyki",
+        "ko": "음악 플레이어",
+        "ar": "مشغل الموسيقى"
+      }
+    },
+    {
+      "id": "dab",
+      "title": {
+        "en": "DAB+",
+        "nl": "DAB+",
+        "de": "DAB+",
+        "fr": "DAB+",
+        "it": "DAB+",
+        "sv": "DAB+",
+        "no": "DAB+",
+        "es": "DAB+",
+        "da": "DAB+",
+        "ru": "DAB+",
+        "pl": "DAB+",
+        "ko": "DAB+",
+        "ar": "DAB+"
+      }
+    },
+    {
+      "id": "fm",
+      "title": {
+        "en": "FM",
+        "nl": "FM",
+        "de": "FM",
+        "fr": "FM",
+        "it": "FM",
+        "sv": "FM",
+        "no": "FM",
+        "es": "FM",
+        "da": "FM",
+        "ru": "FM",
+        "pl": "FM",
+        "ko": "FM",
+        "ar": "FM"
+      }
+    }
+  ]
+}

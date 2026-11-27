@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1c1c1e;
+      --muted: #8a8a8e;
+      --chip: #f0f0f3;
+      --chip-fg: #1c1c1e;
+      --accent: #e30613;
+      --accent-fg: #ffffff;
+      --line: rgba(0, 0, 0, .08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
+    }
+    html.homey-dark-mode { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+      font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #app { padding: 14px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .between { justify-content: space-between; }
+    .name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+    .dot.on { background: #34c759; }
+    .np { margin: 12px 0 10px; min-height: 40px; }
+    .np .t1 { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .np .t2 { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    button { font: inherit; color: var(--chip-fg); background: var(--chip); border: 0; border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; transition: transform .08s, opacity .2s; }
+    button:active { transform: scale(.96); }
+    button.sel { background: var(--accent); color: var(--accent-fg); }
+    button:disabled { opacity: .4; }
+    .icon { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .icon svg { width: 20px; height: 20px; fill: currentColor; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips button { padding: 6px 10px; font-size: 13px; }
+    .section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em; }
+    input[type=range] { flex: 1; accent-color: var(--accent); }
+    select { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--chip); border: 0; border-radius: 10px; padding: 8px; }
+    .freq { font-size: 22px; font-weight: 600; min-width: 110px; text-align: center; font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+    .err { color: var(--accent); font-size: 12px; min-height: 16px; margin-top: 6px; }
+    .off .needs-on { opacity: .35; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="row between">
+      <div class="row" style="min-width:0">
+        <span id="dot" class="dot"></span>
+        <span id="name" class="name">Noxon</span>
+      </div>
+      <button id="power" class="icon" title="Power">
+        <svg viewBox="0 0 24 24"><path d="M11 2h2v10h-2zM6.3 5.3l1.4 1.4A7 7 0 1 0 16.3 6.7l1.4-1.4A9 9 0 1 1 6.3 5.3z"/></svg>
+      </button>
+    </div>
+
+    <div class="needs-on">
+      <div class="np">
+        <div id="t1" class="t1">&nbsp;</div>
+        <div id="t2" class="t2">&nbsp;</div>
+      </div>
+
+      <div id="sources" class="chips"></div>
+
+      <div class="row" style="margin-top:12px">
+        <button id="prev" class="icon"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+        <button id="play" class="icon"><svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="next" class="icon"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+        <button id="mute" class="icon" style="margin-left:6px"><svg id="muteIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg></button>
+        <input id="volume" type="range" min="0" max="100" step="1" />
+      </div>
+
+      <div id="fmBox" class="section hidden">
+        <div class="label" data-t="fm">FM</div>
+        <div class="row between">
+          <button id="seekDown" class="icon"><svg viewBox="0 0 24 24"><path d="M11 18V6l-8.5 6zm.5-6 8.5 6V6z"/></svg></button>
+          <button id="fmMinus">−</button>
+          <div id="freq" class="freq">--.--</div>
+          <button id="fmPlus">+</button>
+          <button id="seekUp" class="icon"><svg viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6zm9-12v12l8.5-6z"/></svg></button>
+        </div>
+      </div>
+
+      <div id="dabBox" class="section hidden">
+        <div class="label" data-t="dab">DAB+</div>
+        <div class="row">
+          <select id="stations"></select>
+          <button id="scan" data-t="scan">Scan</button>
+        </div>
+      </div>
+
+      <div id="presetBox" class="section hidden">
+        <div class="label" data-t="presets">Voorkeuzes</div>
+        <div id="presets" class="chips"></div>
+      </div>
+    </div>
+    <div id="err" class="err"></div>
+  </div>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var settings = Homey.getSettings() || {};
+      var radioId = settings.radio && settings.radio.id ? settings.radio.id : '';
+      var state = null;
+      var lists = { presets: [], stations: [] };
+      var listsModeKey = null;
+      var draggingVolume = false;
+      var busy = 0;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var t = function (key, fallback) {
+        try { var v = Homey.__('widget.' + key); return v && v !== 'widget.' + key ? v : fallback; } catch (e) { return fallback; }
+      };
+      document.querySelectorAll('[data-t]').forEach(function (el) {
+        el.textContent = t(el.getAttribute('data-t'), el.textContent);
+      });
+
+      function q() { return radioId ? '?id=' + encodeURIComponent(radioId) : ''; }
+
+      function showError(err) {
+        $('err').textContent = err ? (err.message || String(err)) : '';
+      }
+
+      function resize() {
+        Homey.setHeight(document.getElementById('app').offsetHeight).catch(function () {});
+      }
+
+      function act(action, value) {
+        busy++;
+        showError('');
+        if (Homey.hapticFeedback) { try { Homey.hapticFeedback(); } catch (e) { /* */ } }
+        return Homey.api('POST', '/action', { id: radioId, action: action, value: value })
+          .catch(showError)
+          .then(function () { busy--; setTimeout(refresh, 700); });
+      }
+
+      function render() {
+        if (!state) return;
+        $('name').textContent = state.name;
+        $('dot').className = 'dot' + (state.available && state.on ? ' on' : '');
+        $('app').className = state.on ? '' : 'off';
+        $('t1').textContent = state.on ? (state.artist || '') || ' ' : t('off', 'Uit');
+        $('t2').textContent = state.on ? (state.track && state.track !== state.artist ? state.track : ' ') : ' ';
+        $('power').className = 'icon' + (state.on ? ' sel' : '');
+        $('mute').className = 'icon' + (state.mute ? ' sel' : '');
+        $('playIcon').innerHTML = state.playing
+          ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+          : '<path d="M8 5v14l11-7z"/>';
+        if (!draggingVolume && typeof state.volume === 'number') $('volume').value = Math.round(state.volume * 100);
+
+        // sources
+        var src = $('sources');
+        src.innerHTML = '';
+        (state.modes || []).forEach(function (m) {
+          var b = document.createElement('button');
+          b.textContent = m.label;
+          if (m.key === state.modeKey) b.className = 'sel';
+          b.onclick = function () { act('source', m.key); };
+          src.appendChild(b);
+        });
+
+        // FM / DAB boxes
+        $('fmBox').classList.toggle('hidden', state.modeType !== 'fm');
+        $('dabBox').classList.toggle('hidden', state.modeType !== 'dab');
+        if (typeof state.frequency === 'number') $('freq').textContent = state.frequency.toFixed(2) + ' MHz';
+        $('scan').disabled = !!state.dabScanning;
+        $('scan').textContent = state.dabScanning ? t('scanning', 'Bezig…') : t('scan', 'Scan');
+
+        if (state.modeKey !== listsModeKey) loadLists();
+        resize();
+      }
+
+      function renderLists() {
+        var p = $('presets');
+        p.innerHTML = '';
+        (lists.presets || []).forEach(function (pr) {
+          var b = document.createElement('button');
+          b.textContent = (pr.key + 1) + '. ' + pr.name;
+          if (state && pr.name === state.artist) b.className = 'sel';
+          b.onclick = function () { act('preset', pr.key + 1); };
+          p.appendChild(b);
+        });
+        $('presetBox').classList.toggle('hidden', !(lists.presets || []).length);
+
+        var s = $('stations');
+        s.innerHTML = '';
+        var ph = document.createElement('option');
+        ph.textContent = t('choose_station', 'Kies een zender…');
+        ph.value = '';
+        s.appendChild(ph);
+        (lists.stations || []).forEach(function (st, i) {
+          var o = document.createElement('option');
+          o.value = String(i);
+          o.textContent = st.name;
+          if (state && st.name === state.artist) o.selected = true;
+          s.appendChild(o);
+        });
+        resize();
+      }
+
+      function loadLists() {
+        listsModeKey = state ? state.modeKey : null;
+        return Homey.api('GET', '/lists' + q()).then(function (res) {
+          lists = res || { presets: [], stations: [] };
+          renderLists();
+        }).catch(function () { /* keep old lists */ });
+      }
+
+      function refresh() {
+        if (busy > 0) return;
+        Homey.api('GET', '/state' + q()).then(function (res) {
+          state = res;
+          render();
+        }).catch(showError);
+      }
+
+      // controls
+      $('power').onclick = function () { act('power', !(state && state.on)); };
+      $('play').onclick = function () { act('play', !(state && state.playing)); };
+      $('next').onclick = function () { act('next'); };
+      $('prev').onclick = function () { act('prev'); };
+      $('mute').onclick = function () { act('mute', !(state && state.mute)); };
+      $('volume').oninput = function () { draggingVolume = true; };
+      $('volume').onchange = function () {
+        draggingVolume = false;
+        act('volume', Number($('volume').value) / 100);
+      };
+      $('seekUp').onclick = function () { act('fmSeek', 'up'); };
+      $('seekDown').onclick = function () { act('fmSeek', 'down'); };
+      $('fmPlus').onclick = function () {
+        if (state && typeof state.frequency === 'number') act('fmTune', Math.min(108, state.frequency + 0.05));
+      };
+      $('fmMinus').onclick = function () {
+        if (state && typeof state.frequency === 'number') act('fmTune', Math.max(87.5, state.frequency - 0.05));
+      };
+      $('stations').onchange = function () {
+        var i = $('stations').value;
+        if (i !== '' && lists.stations[Number(i)]) act('dab', lists.stations[Number(i)]);
+      };
+      $('scan').onclick = function () {
+        act('dabScan').then(function () { setTimeout(loadLists, 1000); });
+      };
+
+      Homey.api('GET', '/state' + q()).then(function (res) {
+        state = res;
+        render();
+        Homey.ready({ height: document.getElementById('app').offsetHeight });
+      }).catch(function (err) {
+        showError(err);
+        Homey.ready();
+      });
+
+      setInterval(refresh, 2500);
+      setInterval(loadLists, 60000);
+    }
+  </script>
+</body>
+</html>

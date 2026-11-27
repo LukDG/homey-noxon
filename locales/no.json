@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Legg til Noxon-en din",
+    "intro": "Radioer på nettverket ditt finnes automatisk via UPnP.",
+    "ip": "IP-adresse",
+    "pin": "PIN",
+    "pin_hint": "NetRemote-PIN (standard 1234). Endre den og søk på nytt ved behov.",
+    "connect": "Koble til",
+    "found": "Radioer funnet",
+    "searching": "Søker…",
+    "none_found": "Fant ingen radioer. Er radioen på og på samme nettverk?",
+    "rescan": "Søk på nytt",
+    "manual": "Eller skriv inn en IP-adresse",
+    "add": "Legg til",
+    "use": "Bruk",
+    "already": "allerede lagt til",
+    "this_radio": "denne radioen",
+    "pin_needed": "annen PIN kreves",
+    "no_ip": "Skriv inn en IP-adresse."
+  },
+  "error": {
+    "unreachable": "Radioen kan ikke nås",
+    "wrong_pin": "Feil PIN",
+    "mode_not_supported": "Denne radioen har ikke den kilden",
+    "station_not_found": "Fant ikke stasjonen, kjør et DAB-søk",
+    "other_radio": "Det er en annen radio",
+    "preset_empty": "Denne favoritten er tom"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Favoritter",
+    "scan": "Søk",
+    "scanning": "Søker…",
+    "choose_station": "Velg en stasjon…",
+    "off": "Av"
+  },
+  "settings": {
+    "title": "Logg",
+    "intro": "Hva appen har gjort siden den startet, det nyeste nederst. Lagres bare i minnet, så den er tom etter en omstart.",
+    "enabled": "Før logg",
+    "refresh": "Oppdater",
+    "copy": "Kopier",
+    "copied": "Kopiert",
+    "clear": "Tøm",
+    "confirm_clear": "Tømme loggen?",
+    "empty": "Loggen er tom.",
+    "size": "__size__ av __max__ brukt; de eldste linjene fjernes automatisk."
+  }
+}

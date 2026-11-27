@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Aggiungi la tua Noxon",
+    "intro": "Le radio nella tua rete vengono trovate automaticamente tramite UPnP.",
+    "ip": "Indirizzo IP",
+    "pin": "PIN",
+    "pin_hint": "PIN NetRemote (predefinito 1234). Se necessario, modificalo e cerca di nuovo.",
+    "connect": "Connetti",
+    "found": "Radio trovate",
+    "searching": "Ricerca in corso…",
+    "none_found": "Nessuna radio trovata. La radio è accesa e sulla stessa rete?",
+    "rescan": "Cerca di nuovo",
+    "manual": "Oppure inserisci un indirizzo IP",
+    "add": "Aggiungi",
+    "use": "Usa",
+    "already": "già aggiunta",
+    "this_radio": "questa radio",
+    "pin_needed": "serve un altro PIN",
+    "no_ip": "Inserisci un indirizzo IP."
+  },
+  "error": {
+    "unreachable": "Radio non raggiungibile",
+    "wrong_pin": "PIN errato",
+    "mode_not_supported": "Questa radio non ha quella sorgente",
+    "station_not_found": "Stazione non trovata, esegui una scansione DAB",
+    "other_radio": "È una radio diversa",
+    "preset_empty": "Questo preferito è vuoto"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Preferiti",
+    "scan": "Scansiona",
+    "scanning": "Scansione…",
+    "choose_station": "Scegli una stazione…",
+    "off": "Spenta"
+  },
+  "settings": {
+    "title": "Registro",
+    "intro": "Cosa ha fatto l'app dall'avvio, le voci più recenti in basso. Conservato solo in memoria, quindi vuoto dopo un riavvio.",
+    "enabled": "Tieni un registro",
+    "refresh": "Aggiorna",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "clear": "Cancella",
+    "confirm_clear": "Cancellare il registro?",
+    "empty": "Il registro è vuoto.",
+    "size": "__size__ di __max__ utilizzati; le righe più vecchie vengono rimosse automaticamente."
+  }
+}

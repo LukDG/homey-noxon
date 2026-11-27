@@ -1,0 +1,54 @@
+{
+  "name": {
+    "en": "Noxon remote",
+    "nl": "Noxon-bediening",
+    "de": "Noxon-Fernbedienung",
+    "fr": "Télécommande Noxon",
+    "it": "Telecomando Noxon",
+    "sv": "Noxon-fjärrkontroll",
+    "no": "Noxon-fjernkontroll",
+    "es": "Mando Noxon",
+    "da": "Noxon-fjernbetjening",
+    "ru": "Пульт Noxon",
+    "pl": "Pilot Noxon",
+    "ko": "Noxon 리모컨",
+    "ar": "جهاز تحكم Noxon"
+  },
+  "height": 460,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "radio",
+      "type": "autocomplete",
+      "title": {
+        "en": "Radio",
+        "nl": "Radio",
+        "de": "Radio",
+        "fr": "Radio",
+        "it": "Radio",
+        "sv": "Radio",
+        "no": "Radio",
+        "es": "Radio",
+        "da": "Radio",
+        "ru": "Радио",
+        "pl": "Radio",
+        "ko": "라디오",
+        "ar": "الراديو"
+      }
+    }
+  ],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    },
+    "getLists": {
+      "method": "GET",
+      "path": "/lists"
+    },
+    "action": {
+      "method": "POST",
+      "path": "/action"
+    }
+  }
+}

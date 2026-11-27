@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Ajoutez votre Noxon",
+    "intro": "Les radios de votre réseau sont trouvées automatiquement via UPnP.",
+    "ip": "Adresse IP",
+    "pin": "PIN",
+    "pin_hint": "PIN NetRemote (1234 par défaut). Modifiez-le et relancez la recherche si nécessaire.",
+    "connect": "Connecter",
+    "found": "Radios trouvées",
+    "searching": "Recherche…",
+    "none_found": "Aucune radio trouvée. La radio est-elle allumée et sur le même réseau ?",
+    "rescan": "Rechercher à nouveau",
+    "manual": "Ou saisissez une adresse IP",
+    "add": "Ajouter",
+    "use": "Utiliser",
+    "already": "déjà ajoutée",
+    "this_radio": "cette radio",
+    "pin_needed": "autre PIN nécessaire",
+    "no_ip": "Veuillez saisir une adresse IP."
+  },
+  "error": {
+    "unreachable": "Radio injoignable",
+    "wrong_pin": "PIN incorrect",
+    "mode_not_supported": "Cette radio n'a pas cette source",
+    "station_not_found": "Station introuvable, lancez une recherche DAB",
+    "other_radio": "C'est une autre radio",
+    "preset_empty": "Ce favori est vide"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Favoris",
+    "scan": "Rechercher",
+    "scanning": "Recherche…",
+    "choose_station": "Choisir une station…",
+    "off": "Éteinte"
+  },
+  "settings": {
+    "title": "Journal",
+    "intro": "Ce que l'app a fait depuis son démarrage, le plus récent en bas. Conservé uniquement en mémoire, donc vide après un redémarrage.",
+    "enabled": "Tenir un journal",
+    "refresh": "Actualiser",
+    "copy": "Copier",
+    "copied": "Copié",
+    "clear": "Effacer",
+    "confirm_clear": "Effacer le journal ?",
+    "empty": "Le journal est vide.",
+    "size": "__size__ sur __max__ utilisés ; les lignes les plus anciennes sont supprimées automatiquement."
+  }
+}

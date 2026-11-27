@@ -1,0 +1,90 @@
+<header class="homey-header">
+  <h1 class="homey-title" data-i18n="pair.title"></h1>
+  <p class="homey-subtitle" data-i18n="pair.intro"></p>
+</header>
+
+<div class="homey-form">
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="pin" data-i18n="pair.pin"></label>
+    <input class="homey-form-input" id="pin" type="text" inputmode="numeric" value="1234" />
+    <p class="homey-form-helper" data-i18n="pair.pin_hint"></p>
+  </div>
+
+  <h2 class="homey-subtitle" data-i18n="pair.found"></h2>
+  <p id="status" data-i18n="pair.searching"></p>
+  <ul id="list" style="list-style:none;padding:0;margin:0 0 1em 0;"></ul>
+  <button id="rescan" class="homey-button-secondary-full" data-i18n="pair.rescan"></button>
+
+  <h2 class="homey-subtitle" style="margin-top:1.5em;" data-i18n="pair.manual"></h2>
+  <div class="homey-form-group">
+    <label class="homey-form-label" for="ip" data-i18n="pair.ip"></label>
+    <input class="homey-form-input" id="ip" type="text" placeholder="192.168.1.50" />
+  </div>
+  <button id="connect" class="homey-button-primary-full" data-i18n="pair.connect"></button>
+  <p id="error" style="color: var(--homey-color-red-500, #e53935);"></p>
+</div>
+
+<script type="application/javascript">
+  (function () {
+    var MODE = 'pair'; // 'pair' or 'repair'
+    var listEl = document.getElementById('list');
+    var statusEl = document.getElementById('status');
+    var errorEl = document.getElementById('error');
+    var pinEl = document.getElementById('pin');
+
+    function showError(err) {
+      errorEl.textContent = (err && err.message) ? err.message : String(err || '');
+    }
+
+    function add(ip, btn) {
+      showError('');
+      if (btn) { btn.classList.add('is-loading'); btn.disabled = true; }
+      Homey.emit('check', { ip: ip, pin: pinEl.value }).then(function (device) {
+        if (MODE === 'repair') return Homey.done();
+        return Homey.createDevice(device).then(function () { Homey.done(); });
+      }).catch(function (err) {
+        if (btn) { btn.classList.remove('is-loading'); btn.disabled = false; }
+        showError(err);
+      });
+    }
+
+    function render(radios) {
+      listEl.innerHTML = '';
+      statusEl.textContent = radios.length ? '' : Homey.__('pair.none_found');
+      radios.forEach(function (r) {
+        var li = document.createElement('li');
+        li.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:.6em 0;border-bottom:1px solid rgba(128,128,128,.25);';
+        var label = document.createElement('div');
+        var extra = !r.pinOk ? ' – ' + Homey.__('pair.pin_needed')
+          : (r.paired ? ' – ' + Homey.__('pair.already') : (r.self ? ' – ' + Homey.__('pair.this_radio') : ''));
+        label.innerHTML = '<strong></strong><br><small></small>';
+        label.querySelector('strong').textContent = r.name;
+        label.querySelector('small').textContent = r.ip + extra;
+        var btn = document.createElement('button');
+        btn.className = 'homey-button-primary-small';
+        btn.textContent = Homey.__(MODE === 'repair' ? 'pair.use' : 'pair.add');
+        btn.disabled = !r.pinOk || r.paired;
+        btn.addEventListener('click', function () { add(r.ip, btn); });
+        li.appendChild(label);
+        li.appendChild(btn);
+        listEl.appendChild(li);
+      });
+    }
+
+    function scan() {
+      showError('');
+      listEl.innerHTML = '';
+      statusEl.textContent = Homey.__('pair.searching');
+      Homey.emit('discover', { pin: pinEl.value }).then(render).catch(function (err) {
+        statusEl.textContent = '';
+        showError(err);
+      });
+    }
+
+    document.getElementById('rescan').addEventListener('click', scan);
+    document.getElementById('connect').addEventListener('click', function () {
+      add(document.getElementById('ip').value, this);
+    });
+    scan();
+  })();
+</script>

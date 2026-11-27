@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Noxon hinzufügen",
+    "intro": "Radios in deinem Netzwerk werden automatisch über UPnP gefunden.",
+    "ip": "IP-Adresse",
+    "pin": "PIN",
+    "pin_hint": "NetRemote-PIN (Standard 1234). Bei Bedarf ändern und erneut suchen.",
+    "connect": "Verbinden",
+    "found": "Gefundene Radios",
+    "searching": "Suche läuft…",
+    "none_found": "Keine Radios gefunden. Ist das Radio eingeschaltet und im selben Netzwerk?",
+    "rescan": "Erneut suchen",
+    "manual": "Oder eine IP-Adresse eingeben",
+    "add": "Hinzufügen",
+    "use": "Verwenden",
+    "already": "bereits hinzugefügt",
+    "this_radio": "dieses Radio",
+    "pin_needed": "andere PIN nötig",
+    "no_ip": "Bitte eine IP-Adresse eingeben."
+  },
+  "error": {
+    "unreachable": "Radio nicht erreichbar",
+    "wrong_pin": "Falsche PIN",
+    "mode_not_supported": "Dieses Radio hat diese Quelle nicht",
+    "station_not_found": "Sender nicht gefunden, starte einen DAB-Suchlauf",
+    "other_radio": "Das ist ein anderes Radio",
+    "preset_empty": "Dieser Favorit ist leer"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Favoriten",
+    "scan": "Suchlauf",
+    "scanning": "Suche läuft…",
+    "choose_station": "Sender wählen…",
+    "off": "Aus"
+  },
+  "settings": {
+    "title": "Protokoll",
+    "intro": "Was die App seit dem Start getan hat, das Neueste unten. Nur im Arbeitsspeicher, daher nach einem Neustart leer.",
+    "enabled": "Protokoll führen",
+    "refresh": "Aktualisieren",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "clear": "Löschen",
+    "confirm_clear": "Protokoll löschen?",
+    "empty": "Das Protokoll ist leer.",
+    "size": "__size__ von __max__ belegt; die ältesten Zeilen werden automatisch entfernt."
+  }
+}

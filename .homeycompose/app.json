@@ -1,0 +1,183 @@
+{
+  "id": "be.lukdg.noxon",
+  "version": "2026.1127.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Noxon",
+    "nl": "Noxon",
+    "de": "Noxon",
+    "fr": "Noxon",
+    "it": "Noxon",
+    "sv": "Noxon",
+    "no": "Noxon",
+    "es": "Noxon",
+    "da": "Noxon",
+    "ru": "Noxon",
+    "pl": "Noxon",
+    "ko": "Noxon",
+    "ar": "Noxon"
+  },
+  "description": {
+    "en": "Your radio, tuned to your home",
+    "nl": "Je radio, afgestemd op je huis",
+    "de": "Dein Radio, abgestimmt auf dein Zuhause",
+    "fr": "Votre radio, accordée à votre maison",
+    "it": "La tua radio, sintonizzata sulla tua casa",
+    "sv": "Din radio, inställd på ditt hem",
+    "no": "Radioen din, innstilt på hjemmet ditt",
+    "es": "Tu radio, sintonizada con tu hogar",
+    "da": "Din radio, indstillet på dit hjem",
+    "ru": "Ваше радио, настроенное на ваш дом",
+    "pl": "Twoje radio dostrojone do Twojego domu",
+    "ko": "집에 맞춰 튜닝된 라디오",
+    "ar": "راديوك، مضبوط على منزلك"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#E30613",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG",
+  "tags": {
+    "en": [
+      "noxon",
+      "terratec",
+      "internet radio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "nl": [
+      "noxon",
+      "terratec",
+      "internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "de": [
+      "noxon",
+      "terratec",
+      "Internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "fr": [
+      "noxon",
+      "terratec",
+      "radio internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "it": [
+      "noxon",
+      "terratec",
+      "radio internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "sv": [
+      "noxon",
+      "terratec",
+      "internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "no": [
+      "noxon",
+      "terratec",
+      "nettradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "es": [
+      "noxon",
+      "terratec",
+      "radio por internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "da": [
+      "noxon",
+      "terratec",
+      "netradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ru": [
+      "noxon",
+      "terratec",
+      "интернет-радио",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "pl": [
+      "noxon",
+      "terratec",
+      "radio internetowe",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ko": [
+      "noxon",
+      "terratec",
+      "인터넷 라디오",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ar": [
+      "noxon",
+      "terratec",
+      "راديو الإنترنت",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ]
+  },
+  "api": {
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Voeg je Noxon toe",
+    "intro": "Radio's op je netwerk worden automatisch gevonden via UPnP.",
+    "ip": "IP-adres",
+    "pin": "PIN",
+    "pin_hint": "NetRemote-PIN (standaard 1234). Pas aan en zoek opnieuw indien nodig.",
+    "connect": "Verbinden",
+    "found": "Gevonden radio's",
+    "searching": "Zoeken...",
+    "none_found": "Geen radio's gevonden. Staat de radio aan en op hetzelfde netwerk?",
+    "rescan": "Opnieuw zoeken",
+    "manual": "Of geef een IP-adres in",
+    "add": "Toevoegen",
+    "use": "Gebruiken",
+    "already": "al toegevoegd",
+    "this_radio": "deze radio",
+    "pin_needed": "andere PIN nodig",
+    "no_ip": "Geef een IP-adres in."
+  },
+  "error": {
+    "unreachable": "Radio niet bereikbaar",
+    "wrong_pin": "Verkeerde PIN",
+    "mode_not_supported": "Deze radio heeft die bron niet",
+    "station_not_found": "Zender niet gevonden, voer een DAB-scan uit",
+    "other_radio": "Dat is een andere radio",
+    "preset_empty": "Deze favoriet is leeg"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Voorkeuzes",
+    "scan": "Scan",
+    "scanning": "Bezig…",
+    "choose_station": "Kies een zender…",
+    "off": "Uit"
+  },
+  "settings": {
+    "title": "Logboek",
+    "intro": "Wat de app deed sinds ze gestart is, nieuwste onderaan. Alleen in het geheugen, dus leeg na een herstart.",
+    "enabled": "Logboek bijhouden",
+    "refresh": "Vernieuwen",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "clear": "Wissen",
+    "confirm_clear": "Het logboek wissen?",
+    "empty": "Het logboek is leeg.",
+    "size": "__size__ van __max__ gebruikt; de oudste regels worden automatisch verwijderd."
+  }
+}

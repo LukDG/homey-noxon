@@ -1,0 +1,129 @@
+[
+  {
+    "type": "group",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding",
+      "de": "Verbindung",
+      "fr": "Connexion",
+      "it": "Connessione",
+      "sv": "Anslutning",
+      "no": "Tilkobling",
+      "es": "Conexión",
+      "da": "Forbindelse",
+      "ru": "Подключение",
+      "pl": "Połączenie",
+      "ko": "연결",
+      "ar": "الاتصال"
+    },
+    "children": [
+      {
+        "id": "ip",
+        "type": "text",
+        "label": {
+          "en": "IP address",
+          "nl": "IP-adres",
+          "de": "IP-Adresse",
+          "fr": "Adresse IP",
+          "it": "Indirizzo IP",
+          "sv": "IP-adress",
+          "no": "IP-adresse",
+          "es": "Dirección IP",
+          "da": "IP-adresse",
+          "ru": "IP-адрес",
+          "pl": "Adres IP",
+          "ko": "IP 주소",
+          "ar": "عنوان IP"
+        },
+        "value": "",
+        "hint": {
+          "en": "Found automatically via UPnP. When the radio gets a new address it is updated by itself.",
+          "nl": "Automatisch gevonden via UPnP. Krijgt de radio een nieuw adres, dan wordt dit vanzelf bijgewerkt.",
+          "de": "Wird automatisch über UPnP gefunden. Erhält das Radio eine neue Adresse, wird sie von selbst aktualisiert.",
+          "fr": "Trouvée automatiquement via UPnP. Si la radio obtient une nouvelle adresse, elle est mise à jour automatiquement.",
+          "it": "Trovato automaticamente tramite UPnP. Se la radio riceve un nuovo indirizzo, viene aggiornato da solo.",
+          "sv": "Hittas automatiskt via UPnP. Får radion en ny adress uppdateras den av sig själv.",
+          "no": "Finnes automatisk via UPnP. Får radioen en ny adresse, oppdateres den av seg selv.",
+          "es": "Se encuentra automáticamente mediante UPnP. Si la radio obtiene una nueva dirección, se actualiza sola.",
+          "da": "Findes automatisk via UPnP. Får radioen en ny adresse, opdateres den af sig selv.",
+          "ru": "Определяется автоматически через UPnP. Если радио получит новый адрес, он обновится сам.",
+          "pl": "Wykrywany automatycznie przez UPnP. Gdy radio otrzyma nowy adres, zostanie on zaktualizowany automatycznie.",
+          "ko": "UPnP로 자동으로 찾습니다. 라디오가 새 주소를 받으면 자동으로 업데이트됩니다.",
+          "ar": "يُعثر عليه تلقائيًا عبر UPnP. وإذا حصل الراديو على عنوان جديد فسيُحدَّث تلقائيًا."
+        }
+      },
+      {
+        "id": "pin",
+        "type": "text",
+        "label": {
+          "en": "PIN",
+          "nl": "PIN",
+          "de": "PIN",
+          "fr": "PIN",
+          "it": "PIN",
+          "sv": "PIN",
+          "no": "PIN",
+          "es": "PIN",
+          "da": "PIN",
+          "ru": "PIN",
+          "pl": "PIN",
+          "ko": "PIN",
+          "ar": "PIN"
+        },
+        "value": "1234",
+        "hint": {
+          "en": "NetRemote PIN, see the radio's network settings. Default 1234.",
+          "nl": "NetRemote-PIN, zie de netwerkinstellingen van de radio. Standaard 1234.",
+          "de": "NetRemote-PIN, siehe Netzwerkeinstellungen des Radios. Standard 1234.",
+          "fr": "PIN NetRemote, voir les paramètres réseau de la radio. Par défaut 1234.",
+          "it": "PIN NetRemote, vedi le impostazioni di rete della radio. Predefinito 1234.",
+          "sv": "NetRemote-PIN, se radions nätverksinställningar. Standard 1234.",
+          "no": "NetRemote-PIN, se nettverksinnstillingene på radioen. Standard 1234.",
+          "es": "PIN de NetRemote, consulta los ajustes de red de la radio. Por defecto 1234.",
+          "da": "NetRemote-PIN, se radioens netværksindstillinger. Standard 1234.",
+          "ru": "PIN NetRemote, см. сетевые настройки радио. По умолчанию 1234.",
+          "pl": "PIN NetRemote, zobacz ustawienia sieciowe radia. Domyślnie 1234.",
+          "ko": "NetRemote PIN, 라디오의 네트워크 설정을 확인하세요. 기본값 1234.",
+          "ar": "رمز PIN لـ NetRemote، راجع إعدادات الشبكة في الراديو. الافتراضي 1234."
+        }
+      },
+      {
+        "id": "poll_interval",
+        "type": "number",
+        "label": {
+          "en": "Poll interval",
+          "nl": "Pollinterval",
+          "de": "Abfrageintervall",
+          "fr": "Intervalle d'interrogation",
+          "it": "Intervallo di polling",
+          "sv": "Uppdateringsintervall",
+          "no": "Oppdateringsintervall",
+          "es": "Intervalo de consulta",
+          "da": "Opdateringsinterval",
+          "ru": "Интервал опроса",
+          "pl": "Interwał odpytywania",
+          "ko": "폴링 간격",
+          "ar": "فترة الاستطلاع"
+        },
+        "value": 5,
+        "min": 2,
+        "max": 60,
+        "units": {
+          "en": "s",
+          "nl": "s",
+          "de": "s",
+          "fr": "s",
+          "it": "s",
+          "sv": "s",
+          "no": "s",
+          "es": "s",
+          "da": "s",
+          "ru": "с",
+          "pl": "s",
+          "ko": "초",
+          "ar": "ث"
+        }
+      }
+    ]
+  }
+]

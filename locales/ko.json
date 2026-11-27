@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Noxon 추가",
+    "intro": "네트워크의 라디오는 UPnP로 자동으로 찾습니다.",
+    "ip": "IP 주소",
+    "pin": "PIN",
+    "pin_hint": "NetRemote PIN(기본값 1234). 필요하면 변경한 뒤 다시 검색하세요.",
+    "connect": "연결",
+    "found": "찾은 라디오",
+    "searching": "검색 중…",
+    "none_found": "라디오를 찾지 못했습니다. 라디오가 켜져 있고 같은 네트워크에 있나요?",
+    "rescan": "다시 검색",
+    "manual": "또는 IP 주소 입력",
+    "add": "추가",
+    "use": "사용",
+    "already": "이미 추가됨",
+    "this_radio": "이 라디오",
+    "pin_needed": "다른 PIN 필요",
+    "no_ip": "IP 주소를 입력하세요."
+  },
+  "error": {
+    "unreachable": "라디오에 연결할 수 없음",
+    "wrong_pin": "잘못된 PIN",
+    "mode_not_supported": "이 라디오에는 해당 소스가 없습니다",
+    "station_not_found": "방송국을 찾을 수 없습니다. DAB 검색을 실행하세요",
+    "other_radio": "다른 라디오입니다",
+    "preset_empty": "이 즐겨찾기는 비어 있습니다"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "즐겨찾기",
+    "scan": "검색",
+    "scanning": "검색 중…",
+    "choose_station": "방송국 선택…",
+    "off": "꺼짐"
+  },
+  "settings": {
+    "title": "로그",
+    "intro": "앱이 시작된 후 수행한 작업이며, 최신 항목이 맨 아래에 있습니다. 메모리에만 저장되므로 다시 시작하면 비워집니다.",
+    "enabled": "로그 기록",
+    "refresh": "새로 고침",
+    "copy": "복사",
+    "copied": "복사됨",
+    "clear": "지우기",
+    "confirm_clear": "로그를 지울까요?",
+    "empty": "로그가 비어 있습니다.",
+    "size": "__max__ 중 __size__ 사용 중이며, 가장 오래된 줄은 자동으로 삭제됩니다."
+  }
+}

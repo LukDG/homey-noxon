@@ -1,0 +1,1854 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "be.lukdg.noxon",
+  "version": "2026.1127.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Noxon",
+    "nl": "Noxon",
+    "de": "Noxon",
+    "fr": "Noxon",
+    "it": "Noxon",
+    "sv": "Noxon",
+    "no": "Noxon",
+    "es": "Noxon",
+    "da": "Noxon",
+    "ru": "Noxon",
+    "pl": "Noxon",
+    "ko": "Noxon",
+    "ar": "Noxon"
+  },
+  "description": {
+    "en": "Your radio, tuned to your home",
+    "nl": "Je radio, afgestemd op je huis",
+    "de": "Dein Radio, abgestimmt auf dein Zuhause",
+    "fr": "Votre radio, accordée à votre maison",
+    "it": "La tua radio, sintonizzata sulla tua casa",
+    "sv": "Din radio, inställd på ditt hem",
+    "no": "Radioen din, innstilt på hjemmet ditt",
+    "es": "Tu radio, sintonizada con tu hogar",
+    "da": "Din radio, indstillet på dit hjem",
+    "ru": "Ваше радио, настроенное на ваш дом",
+    "pl": "Twoje radio dostrojone do Twojego domu",
+    "ko": "집에 맞춰 튜닝된 라디오",
+    "ar": "راديوك، مضبوط على منزلك"
+  },
+  "category": [
+    "music"
+  ],
+  "permissions": [],
+  "brandColor": "#E30613",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Luk De Groote",
+    "email": "luk@lukdg.be"
+  },
+  "support": "https://github.com/LukDG",
+  "tags": {
+    "en": [
+      "noxon",
+      "terratec",
+      "internet radio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "nl": [
+      "noxon",
+      "terratec",
+      "internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "de": [
+      "noxon",
+      "terratec",
+      "Internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "fr": [
+      "noxon",
+      "terratec",
+      "radio internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "it": [
+      "noxon",
+      "terratec",
+      "radio internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "sv": [
+      "noxon",
+      "terratec",
+      "internetradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "no": [
+      "noxon",
+      "terratec",
+      "nettradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "es": [
+      "noxon",
+      "terratec",
+      "radio por internet",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "da": [
+      "noxon",
+      "terratec",
+      "netradio",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ru": [
+      "noxon",
+      "terratec",
+      "интернет-радио",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "pl": [
+      "noxon",
+      "terratec",
+      "radio internetowe",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ko": [
+      "noxon",
+      "terratec",
+      "인터넷 라디오",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ],
+    "ar": [
+      "noxon",
+      "terratec",
+      "راديو الإنترنت",
+      "frontier silicon",
+      "undok",
+      "dab",
+      "fm"
+    ]
+  },
+  "api": {
+    "getLog": {
+      "method": "GET",
+      "path": "/log"
+    },
+    "clearLog": {
+      "method": "DELETE",
+      "path": "/log"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "source_changed",
+        "title": {
+          "en": "The source changed",
+          "nl": "De bron is veranderd",
+          "de": "Die Quelle hat sich geändert",
+          "fr": "La source a changé",
+          "it": "La sorgente è cambiata",
+          "sv": "Källan har ändrats",
+          "no": "Kilden er endret",
+          "es": "La fuente ha cambiado",
+          "da": "Kilden er ændret",
+          "ru": "Источник изменился",
+          "pl": "Źródło zostało zmienione",
+          "ko": "소스가 변경됨",
+          "ar": "تغيّر المصدر"
+        },
+        "tokens": [
+          {
+            "name": "source",
+            "type": "string",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            },
+            "example": "Internet radio"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          }
+        ]
+      },
+      {
+        "id": "dab_scan_finished",
+        "title": {
+          "en": "DAB scan finished",
+          "nl": "DAB-scan is klaar",
+          "de": "DAB-Suchlauf beendet",
+          "fr": "Recherche DAB terminée",
+          "it": "Scansione DAB completata",
+          "sv": "DAB-sökning klar",
+          "no": "DAB-søk fullført",
+          "es": "Búsqueda DAB finalizada",
+          "da": "DAB-søgning færdig",
+          "ru": "Поиск DAB завершён",
+          "pl": "Wyszukiwanie DAB zakończone",
+          "ko": "DAB 검색 완료",
+          "ar": "اكتمل البحث عن محطات DAB"
+        },
+        "tokens": [
+          {
+            "name": "stations",
+            "type": "number",
+            "title": {
+              "en": "Stations",
+              "nl": "Zenders",
+              "de": "Sender",
+              "fr": "Stations",
+              "it": "Stazioni",
+              "sv": "Stationer",
+              "no": "Stasjoner",
+              "es": "Emisoras",
+              "da": "Stationer",
+              "ru": "Станции",
+              "pl": "Stacje",
+              "ko": "방송국",
+              "ar": "المحطات"
+            },
+            "example": 42
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "source_is",
+        "title": {
+          "en": "Source !{{is|is not}}",
+          "nl": "Bron !{{is|is niet}}",
+          "de": "Quelle !{{ist|ist nicht}}",
+          "fr": "La source !{{est|n'est pas}}",
+          "it": "La sorgente !{{è|non è}}",
+          "sv": "Källan !{{är|är inte}}",
+          "no": "Kilden !{{er|er ikke}}",
+          "es": "La fuente !{{es|no es}}",
+          "da": "Kilden !{{er|er ikke}}",
+          "ru": "Источник !{{равен|не равен}}",
+          "pl": "Źródło !{{to|to nie}}",
+          "ko": "소스 !{{일치|불일치}}",
+          "ar": "المصدر !{{هو|ليس}}"
+        },
+        "titleFormatted": {
+          "en": "Source !{{is|is not}} [[source]]",
+          "nl": "Bron !{{is|is niet}} [[source]]",
+          "de": "Quelle !{{ist|ist nicht}} [[source]]",
+          "fr": "La source !{{est|n'est pas}} [[source]]",
+          "it": "La sorgente !{{è|non è}} [[source]]",
+          "sv": "Källan !{{är|är inte}} [[source]]",
+          "no": "Kilden !{{er|er ikke}} [[source]]",
+          "es": "La fuente !{{es|no es}} [[source]]",
+          "da": "Kilden !{{er|er ikke}} [[source]]",
+          "ru": "Источник !{{равен|не равен}} [[source]]",
+          "pl": "Źródło !{{to|to nie}} [[source]]",
+          "ko": "소스가 [[source]]!{{임|이(가) 아님}}",
+          "ar": "المصدر !{{هو|ليس}} [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "source",
+            "type": "autocomplete",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "select_source",
+        "title": {
+          "en": "Select source",
+          "nl": "Kies bron",
+          "de": "Quelle wählen",
+          "fr": "Choisir la source",
+          "it": "Seleziona sorgente",
+          "sv": "Välj källa",
+          "no": "Velg kilde",
+          "es": "Seleccionar fuente",
+          "da": "Vælg kilde",
+          "ru": "Выбрать источник",
+          "pl": "Wybierz źródło",
+          "ko": "소스 선택",
+          "ar": "اختيار المصدر"
+        },
+        "titleFormatted": {
+          "en": "Select source [[source]]",
+          "nl": "Kies bron [[source]]",
+          "de": "Quelle [[source]] wählen",
+          "fr": "Choisir la source [[source]]",
+          "it": "Seleziona la sorgente [[source]]",
+          "sv": "Välj källan [[source]]",
+          "no": "Velg kilden [[source]]",
+          "es": "Seleccionar la fuente [[source]]",
+          "da": "Vælg kilden [[source]]",
+          "ru": "Выбрать источник [[source]]",
+          "pl": "Wybierz źródło [[source]]",
+          "ko": "소스 [[source]] 선택",
+          "ar": "اختيار المصدر [[source]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "source",
+            "type": "autocomplete",
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_preset",
+        "title": {
+          "en": "Play preset number",
+          "nl": "Speel voorkeuzenummer",
+          "de": "Senderspeicher-Nummer abspielen",
+          "fr": "Lire le préréglage numéro",
+          "it": "Riproduci preselezione numero",
+          "sv": "Spela förval nummer",
+          "no": "Spill av forhåndsvalg nummer",
+          "es": "Reproducir presintonía número",
+          "da": "Afspil forvalg nummer",
+          "ru": "Воспроизвести пресет номер",
+          "pl": "Odtwórz pamięć numer",
+          "ko": "프리셋 번호 재생",
+          "ar": "تشغيل الإعداد المسبق رقم"
+        },
+        "titleFormatted": {
+          "en": "Play preset [[number]] on [[source]]",
+          "nl": "Speel voorkeuze [[number]] op [[source]]",
+          "de": "Senderspeicher [[number]] auf [[source]] abspielen",
+          "fr": "Lire le préréglage [[number]] sur [[source]]",
+          "it": "Riproduci la preselezione [[number]] su [[source]]",
+          "sv": "Spela förval [[number]] på [[source]]",
+          "no": "Spill av forhåndsvalg [[number]] på [[source]]",
+          "es": "Reproducir la presintonía [[number]] en [[source]]",
+          "da": "Afspil forvalg [[number]] på [[source]]",
+          "ru": "Воспроизвести пресет [[number]] на [[source]]",
+          "pl": "Odtwórz pamięć [[number]] na [[source]]",
+          "ko": "[[source]]에서 프리셋 [[number]] 재생",
+          "ar": "تشغيل الإعداد المسبق [[number]] على [[source]]"
+        },
+        "hint": {
+          "en": "Leave the source empty to use the current source.",
+          "nl": "Laat de bron leeg om de huidige bron te gebruiken.",
+          "de": "Lass die Quelle leer, um die aktuelle Quelle zu verwenden.",
+          "fr": "Laissez la source vide pour utiliser la source actuelle.",
+          "it": "Lascia vuota la sorgente per usare quella attuale.",
+          "sv": "Lämna källan tom för att använda den aktuella källan.",
+          "no": "La kilden stå tom for å bruke den gjeldende kilden.",
+          "es": "Deja la fuente vacía para usar la fuente actual.",
+          "da": "Lad kilden være tom for at bruge den aktuelle kilde.",
+          "ru": "Оставьте источник пустым, чтобы использовать текущий.",
+          "pl": "Pozostaw źródło puste, aby użyć bieżącego źródła.",
+          "ko": "현재 소스를 사용하려면 소스를 비워 두세요.",
+          "ar": "اترك المصدر فارغًا لاستخدام المصدر الحالي."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "number",
+            "type": "number",
+            "min": 1,
+            "max": 40,
+            "step": 1,
+            "placeholder": {
+              "en": "1",
+              "nl": "1",
+              "de": "1",
+              "fr": "1",
+              "it": "1",
+              "sv": "1",
+              "no": "1",
+              "es": "1",
+              "da": "1",
+              "ru": "1",
+              "pl": "1",
+              "ko": "1",
+              "ar": "1"
+            },
+            "title": {
+              "en": "Preset",
+              "nl": "Voorkeuze",
+              "de": "Senderspeicher",
+              "fr": "Préréglage",
+              "it": "Preselezione",
+              "sv": "Förval",
+              "no": "Forhåndsvalg",
+              "es": "Presintonía",
+              "da": "Forvalg",
+              "ru": "Пресет",
+              "pl": "Pamięć",
+              "ko": "프리셋",
+              "ar": "الإعداد المسبق"
+            }
+          },
+          {
+            "name": "source",
+            "type": "autocomplete",
+            "required": false,
+            "title": {
+              "en": "Source",
+              "nl": "Bron",
+              "de": "Quelle",
+              "fr": "Source",
+              "it": "Sorgente",
+              "sv": "Källa",
+              "no": "Kilde",
+              "es": "Fuente",
+              "da": "Kilde",
+              "ru": "Источник",
+              "pl": "Źródło",
+              "ko": "소스",
+              "ar": "المصدر"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_preset_named",
+        "title": {
+          "en": "Play preset",
+          "nl": "Speel voorkeuze",
+          "de": "Senderspeicher abspielen",
+          "fr": "Lire un préréglage",
+          "it": "Riproduci preselezione",
+          "sv": "Spela förval",
+          "no": "Spill av forhåndsvalg",
+          "es": "Reproducir presintonía",
+          "da": "Afspil forvalg",
+          "ru": "Воспроизвести пресет",
+          "pl": "Odtwórz pamięć",
+          "ko": "프리셋 재생",
+          "ar": "تشغيل إعداد مسبق"
+        },
+        "titleFormatted": {
+          "en": "Play preset [[preset]]",
+          "nl": "Speel voorkeuze [[preset]]",
+          "de": "Senderspeicher [[preset]] abspielen",
+          "fr": "Lire le préréglage [[preset]]",
+          "it": "Riproduci la preselezione [[preset]]",
+          "sv": "Spela förval [[preset]]",
+          "no": "Spill av forhåndsvalg [[preset]]",
+          "es": "Reproducir la presintonía [[preset]]",
+          "da": "Afspil forvalg [[preset]]",
+          "ru": "Воспроизвести пресет [[preset]]",
+          "pl": "Odtwórz pamięć [[preset]]",
+          "ko": "프리셋 [[preset]] 재생",
+          "ar": "تشغيل الإعداد المسبق [[preset]]"
+        },
+        "hint": {
+          "en": "Shows the presets of the source that is currently active on the radio.",
+          "nl": "Toont de voorkeuzes van de bron die nu actief is op de radio.",
+          "de": "Zeigt die Senderspeicher der Quelle, die gerade am Radio aktiv ist.",
+          "fr": "Affiche les préréglages de la source actuellement active sur la radio.",
+          "it": "Mostra le preselezioni della sorgente attualmente attiva sulla radio.",
+          "sv": "Visar förvalen för den källa som är aktiv på radion just nu.",
+          "no": "Viser forhåndsvalgene for kilden som er aktiv på radioen nå.",
+          "es": "Muestra las presintonías de la fuente activa en la radio.",
+          "da": "Viser forvalgene for den kilde, der er aktiv på radioen nu.",
+          "ru": "Показывает пресеты источника, активного на радио сейчас.",
+          "pl": "Pokazuje pamięci źródła, które jest teraz aktywne w radiu.",
+          "ko": "라디오에서 현재 활성화된 소스의 프리셋을 표시합니다.",
+          "ar": "يعرض الإعدادات المسبقة للمصدر النشط حاليًا في الراديو."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "preset",
+            "type": "autocomplete",
+            "title": {
+              "en": "Preset",
+              "nl": "Voorkeuze",
+              "de": "Senderspeicher",
+              "fr": "Préréglage",
+              "it": "Preselezione",
+              "sv": "Förval",
+              "no": "Forhåndsvalg",
+              "es": "Presintonía",
+              "da": "Forvalg",
+              "ru": "Пресет",
+              "pl": "Pamięć",
+              "ko": "프리셋",
+              "ar": "الإعداد المسبق"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tune_fm",
+        "title": {
+          "en": "Tune FM frequency",
+          "nl": "Stem FM-frequentie af",
+          "de": "FM-Frequenz einstellen",
+          "fr": "Régler la fréquence FM",
+          "it": "Sintonizza frequenza FM",
+          "sv": "Ställ in FM-frekvens",
+          "no": "Still inn FM-frekvens",
+          "es": "Sintonizar frecuencia FM",
+          "da": "Indstil FM-frekvens",
+          "ru": "Настроить частоту FM",
+          "pl": "Ustaw częstotliwość FM",
+          "ko": "FM 주파수 맞추기",
+          "ar": "ضبط تردد FM"
+        },
+        "titleFormatted": {
+          "en": "Tune FM to [[frequency]] MHz",
+          "nl": "Stem FM af op [[frequency]] MHz",
+          "de": "FM auf [[frequency]] MHz einstellen",
+          "fr": "Régler la FM sur [[frequency]] MHz",
+          "it": "Sintonizza FM su [[frequency]] MHz",
+          "sv": "Ställ in FM på [[frequency]] MHz",
+          "no": "Still inn FM på [[frequency]] MHz",
+          "es": "Sintonizar FM en [[frequency]] MHz",
+          "da": "Indstil FM på [[frequency]] MHz",
+          "ru": "Настроить FM на [[frequency]] МГц",
+          "pl": "Ustaw FM na [[frequency]] MHz",
+          "ko": "FM을 [[frequency]] MHz에 맞추기",
+          "ar": "ضبط FM على [[frequency]] ميغاهرتز"
+        },
+        "hint": {
+          "en": "Switches the radio to FM if needed.",
+          "nl": "Schakelt de radio zo nodig naar FM.",
+          "de": "Schaltet das Radio bei Bedarf auf FM um.",
+          "fr": "Passe la radio en FM si nécessaire.",
+          "it": "Porta la radio su FM se necessario.",
+          "sv": "Växlar radion till FM vid behov.",
+          "no": "Bytter radioen til FM ved behov.",
+          "es": "Cambia la radio a FM si es necesario.",
+          "da": "Skifter radioen til FM efter behov.",
+          "ru": "При необходимости переключает радио на FM.",
+          "pl": "W razie potrzeby przełącza radio na FM.",
+          "ko": "필요하면 라디오를 FM으로 전환합니다.",
+          "ar": "يحوّل الراديو إلى FM عند الحاجة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "frequency",
+            "type": "number",
+            "min": 87.5,
+            "max": 108,
+            "step": 0.05,
+            "placeholder": {
+              "en": "101.1",
+              "nl": "101.1",
+              "de": "101.1",
+              "fr": "101.1",
+              "it": "101.1",
+              "sv": "101.1",
+              "no": "101.1",
+              "es": "101.1",
+              "da": "101.1",
+              "ru": "101.1",
+              "pl": "101.1",
+              "ko": "101.1",
+              "ar": "101.1"
+            },
+            "title": {
+              "en": "Frequency",
+              "nl": "Frequentie",
+              "de": "Frequenz",
+              "fr": "Fréquence",
+              "it": "Frequenza",
+              "sv": "Frekvens",
+              "no": "Frekvens",
+              "es": "Frecuencia",
+              "da": "Frekvens",
+              "ru": "Частота",
+              "pl": "Częstotliwość",
+              "ko": "주파수",
+              "ar": "التردد"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fm_seek",
+        "title": {
+          "en": "FM: search station",
+          "nl": "FM: zoek zender",
+          "de": "FM: Sender suchen",
+          "fr": "FM : rechercher une station",
+          "it": "FM: cerca stazione",
+          "sv": "FM: sök station",
+          "no": "FM: søk etter stasjon",
+          "es": "FM: buscar emisora",
+          "da": "FM: søg efter station",
+          "ru": "FM: поиск станции",
+          "pl": "FM: szukaj stacji",
+          "ko": "FM: 방송국 검색",
+          "ar": "FM: البحث عن محطة"
+        },
+        "titleFormatted": {
+          "en": "FM: search [[direction]]",
+          "nl": "FM: zoek [[direction]]",
+          "de": "FM: Suche [[direction]]",
+          "fr": "FM : rechercher vers [[direction]]",
+          "it": "FM: cerca verso [[direction]]",
+          "sv": "FM: sök [[direction]]",
+          "no": "FM: søk [[direction]]",
+          "es": "FM: buscar hacia [[direction]]",
+          "da": "FM: søg [[direction]]",
+          "ru": "FM: поиск [[direction]]",
+          "pl": "FM: szukaj w [[direction]]",
+          "ko": "FM: [[direction]] 검색",
+          "ar": "FM: البحث [[direction]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "direction",
+            "type": "dropdown",
+            "title": {
+              "en": "Direction",
+              "nl": "Richting",
+              "de": "Richtung",
+              "fr": "Direction",
+              "it": "Direzione",
+              "sv": "Riktning",
+              "no": "Retning",
+              "es": "Dirección",
+              "da": "Retning",
+              "ru": "Направление",
+              "pl": "Kierunek",
+              "ko": "방향",
+              "ar": "الاتجاه"
+            },
+            "values": [
+              {
+                "id": "up",
+                "title": {
+                  "en": "up",
+                  "nl": "omhoog",
+                  "de": "aufwärts",
+                  "fr": "le haut",
+                  "it": "l'alto",
+                  "sv": "uppåt",
+                  "no": "oppover",
+                  "es": "arriba",
+                  "da": "opad",
+                  "ru": "вверх",
+                  "pl": "górę",
+                  "ko": "위로",
+                  "ar": "للأعلى"
+                }
+              },
+              {
+                "id": "down",
+                "title": {
+                  "en": "down",
+                  "nl": "omlaag",
+                  "de": "abwärts",
+                  "fr": "le bas",
+                  "it": "il basso",
+                  "sv": "nedåt",
+                  "no": "nedover",
+                  "es": "abajo",
+                  "da": "nedad",
+                  "ru": "вниз",
+                  "pl": "dół",
+                  "ko": "아래로",
+                  "ar": "للأسفل"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "play_dab_station",
+        "title": {
+          "en": "Play DAB station",
+          "nl": "Speel DAB-zender",
+          "de": "DAB-Sender abspielen",
+          "fr": "Lire une station DAB",
+          "it": "Riproduci stazione DAB",
+          "sv": "Spela DAB-station",
+          "no": "Spill av DAB-stasjon",
+          "es": "Reproducir emisora DAB",
+          "da": "Afspil DAB-station",
+          "ru": "Воспроизвести станцию DAB",
+          "pl": "Odtwórz stację DAB",
+          "ko": "DAB 방송국 재생",
+          "ar": "تشغيل محطة DAB"
+        },
+        "titleFormatted": {
+          "en": "Play DAB station [[station]]",
+          "nl": "Speel DAB-zender [[station]]",
+          "de": "DAB-Sender [[station]] abspielen",
+          "fr": "Lire la station DAB [[station]]",
+          "it": "Riproduci la stazione DAB [[station]]",
+          "sv": "Spela DAB-stationen [[station]]",
+          "no": "Spill av DAB-stasjonen [[station]]",
+          "es": "Reproducir la emisora DAB [[station]]",
+          "da": "Afspil DAB-stationen [[station]]",
+          "ru": "Воспроизвести станцию DAB [[station]]",
+          "pl": "Odtwórz stację DAB [[station]]",
+          "ko": "DAB 방송국 [[station]] 재생",
+          "ar": "تشغيل محطة DAB [[station]]"
+        },
+        "hint": {
+          "en": "Switches the radio to DAB if needed.",
+          "nl": "Schakelt de radio zo nodig naar DAB.",
+          "de": "Schaltet das Radio bei Bedarf auf DAB um.",
+          "fr": "Passe la radio en DAB si nécessaire.",
+          "it": "Porta la radio su DAB se necessario.",
+          "sv": "Växlar radion till DAB vid behov.",
+          "no": "Bytter radioen til DAB ved behov.",
+          "es": "Cambia la radio a DAB si es necesario.",
+          "da": "Skifter radioen til DAB efter behov.",
+          "ru": "При необходимости переключает радио на DAB.",
+          "pl": "W razie potrzeby przełącza radio na DAB.",
+          "ko": "필요하면 라디오를 DAB로 전환합니다.",
+          "ar": "يحوّل الراديو إلى DAB عند الحاجة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          },
+          {
+            "name": "station",
+            "type": "autocomplete",
+            "title": {
+              "en": "Station",
+              "nl": "Zender",
+              "de": "Sender",
+              "fr": "Station",
+              "it": "Stazione",
+              "sv": "Station",
+              "no": "Stasjon",
+              "es": "Emisora",
+              "da": "Station",
+              "ru": "Станция",
+              "pl": "Stacja",
+              "ko": "방송국",
+              "ar": "المحطة"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dab_scan",
+        "title": {
+          "en": "Start DAB scan",
+          "nl": "Start DAB-scan",
+          "de": "DAB-Suchlauf starten",
+          "fr": "Lancer une recherche DAB",
+          "it": "Avvia scansione DAB",
+          "sv": "Starta DAB-sökning",
+          "no": "Start DAB-søk",
+          "es": "Iniciar búsqueda DAB",
+          "da": "Start DAB-søgning",
+          "ru": "Начать поиск DAB",
+          "pl": "Rozpocznij wyszukiwanie DAB",
+          "ko": "DAB 검색 시작",
+          "ar": "بدء البحث عن محطات DAB"
+        },
+        "hint": {
+          "en": "Searches all DAB stations again. Takes about a minute; use the 'DAB scan finished' trigger to continue.",
+          "nl": "Zoekt alle DAB-zenders opnieuw. Duurt ongeveer een minuut; gebruik de trigger 'DAB-scan is klaar' om verder te gaan.",
+          "de": "Sucht alle DAB-Sender neu. Dauert etwa eine Minute; nutze den Auslöser „DAB-Suchlauf beendet“, um weiterzumachen.",
+          "fr": "Recherche à nouveau toutes les stations DAB. Dure environ une minute ; utilisez le déclencheur « Recherche DAB terminée » pour continuer.",
+          "it": "Cerca di nuovo tutte le stazioni DAB. Richiede circa un minuto; usa il trigger 'Scansione DAB completata' per continuare.",
+          "sv": "Söker igen efter alla DAB-stationer. Tar ungefär en minut; använd utlösaren 'DAB-sökning klar' för att fortsätta.",
+          "no": "Søker etter alle DAB-stasjoner på nytt. Tar omtrent ett minutt; bruk utløseren 'DAB-søk fullført' for å fortsette.",
+          "es": "Vuelve a buscar todas las emisoras DAB. Tarda aproximadamente un minuto; usa el disparador 'Búsqueda DAB finalizada' para continuar.",
+          "da": "Søger efter alle DAB-stationer igen. Tager cirka et minut; brug udløseren 'DAB-søgning færdig' for at fortsætte.",
+          "ru": "Заново ищет все станции DAB. Занимает около минуты; используйте триггер «Поиск DAB завершён», чтобы продолжить.",
+          "pl": "Ponownie wyszukuje wszystkie stacje DAB. Trwa około minuty; użyj wyzwalacza „Wyszukiwanie DAB zakończone”, aby kontynuować.",
+          "ko": "모든 DAB 방송국을 다시 검색합니다. 약 1분 정도 걸리며, 이어서 진행하려면 'DAB 검색 완료' 트리거를 사용하세요.",
+          "ar": "يبحث عن جميع محطات DAB من جديد. يستغرق ذلك نحو دقيقة؛ استخدم المشغّل 'اكتمل البحث عن محطات DAB' للمتابعة."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=radio"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Noxon radio",
+        "nl": "Noxon-radio",
+        "de": "Noxon-Radio",
+        "fr": "Radio Noxon",
+        "it": "Radio Noxon",
+        "sv": "Noxon-radio",
+        "no": "Noxon-radio",
+        "es": "Radio Noxon",
+        "da": "Noxon-radio",
+        "ru": "Радио Noxon",
+        "pl": "Radio Noxon",
+        "ko": "Noxon 라디오",
+        "ar": "راديو Noxon"
+      },
+      "class": "speaker",
+      "capabilities": [
+        "onoff",
+        "volume_set",
+        "volume_mute",
+        "speaker_playing",
+        "speaker_prev",
+        "speaker_next",
+        "speaker_track",
+        "speaker_artist",
+        "speaker_album",
+        "noxon_mode",
+        "noxon_preset_ir",
+        "noxon_preset_dab",
+        "noxon_preset_fm"
+      ],
+      "capabilitiesOptions": {
+        "volume_set": {
+          "decimals": 2
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/radio/assets/images/small.png",
+        "large": "/drivers/radio/assets/images/large.png",
+        "xlarge": "/drivers/radio/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "start"
+        }
+      ],
+      "repair": [
+        {
+          "id": "repair"
+        }
+      ],
+      "id": "radio",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding",
+            "de": "Verbindung",
+            "fr": "Connexion",
+            "it": "Connessione",
+            "sv": "Anslutning",
+            "no": "Tilkobling",
+            "es": "Conexión",
+            "da": "Forbindelse",
+            "ru": "Подключение",
+            "pl": "Połączenie",
+            "ko": "연결",
+            "ar": "الاتصال"
+          },
+          "children": [
+            {
+              "id": "ip",
+              "type": "text",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres",
+                "de": "IP-Adresse",
+                "fr": "Adresse IP",
+                "it": "Indirizzo IP",
+                "sv": "IP-adress",
+                "no": "IP-adresse",
+                "es": "Dirección IP",
+                "da": "IP-adresse",
+                "ru": "IP-адрес",
+                "pl": "Adres IP",
+                "ko": "IP 주소",
+                "ar": "عنوان IP"
+              },
+              "value": "",
+              "hint": {
+                "en": "Found automatically via UPnP. When the radio gets a new address it is updated by itself.",
+                "nl": "Automatisch gevonden via UPnP. Krijgt de radio een nieuw adres, dan wordt dit vanzelf bijgewerkt.",
+                "de": "Wird automatisch über UPnP gefunden. Erhält das Radio eine neue Adresse, wird sie von selbst aktualisiert.",
+                "fr": "Trouvée automatiquement via UPnP. Si la radio obtient une nouvelle adresse, elle est mise à jour automatiquement.",
+                "it": "Trovato automaticamente tramite UPnP. Se la radio riceve un nuovo indirizzo, viene aggiornato da solo.",
+                "sv": "Hittas automatiskt via UPnP. Får radion en ny adress uppdateras den av sig själv.",
+                "no": "Finnes automatisk via UPnP. Får radioen en ny adresse, oppdateres den av seg selv.",
+                "es": "Se encuentra automáticamente mediante UPnP. Si la radio obtiene una nueva dirección, se actualiza sola.",
+                "da": "Findes automatisk via UPnP. Får radioen en ny adresse, opdateres den af sig selv.",
+                "ru": "Определяется автоматически через UPnP. Если радио получит новый адрес, он обновится сам.",
+                "pl": "Wykrywany automatycznie przez UPnP. Gdy radio otrzyma nowy adres, zostanie on zaktualizowany automatycznie.",
+                "ko": "UPnP로 자동으로 찾습니다. 라디오가 새 주소를 받으면 자동으로 업데이트됩니다.",
+                "ar": "يُعثر عليه تلقائيًا عبر UPnP. وإذا حصل الراديو على عنوان جديد فسيُحدَّث تلقائيًا."
+              }
+            },
+            {
+              "id": "pin",
+              "type": "text",
+              "label": {
+                "en": "PIN",
+                "nl": "PIN",
+                "de": "PIN",
+                "fr": "PIN",
+                "it": "PIN",
+                "sv": "PIN",
+                "no": "PIN",
+                "es": "PIN",
+                "da": "PIN",
+                "ru": "PIN",
+                "pl": "PIN",
+                "ko": "PIN",
+                "ar": "PIN"
+              },
+              "value": "1234",
+              "hint": {
+                "en": "NetRemote PIN, see the radio's network settings. Default 1234.",
+                "nl": "NetRemote-PIN, zie de netwerkinstellingen van de radio. Standaard 1234.",
+                "de": "NetRemote-PIN, siehe Netzwerkeinstellungen des Radios. Standard 1234.",
+                "fr": "PIN NetRemote, voir les paramètres réseau de la radio. Par défaut 1234.",
+                "it": "PIN NetRemote, vedi le impostazioni di rete della radio. Predefinito 1234.",
+                "sv": "NetRemote-PIN, se radions nätverksinställningar. Standard 1234.",
+                "no": "NetRemote-PIN, se nettverksinnstillingene på radioen. Standard 1234.",
+                "es": "PIN de NetRemote, consulta los ajustes de red de la radio. Por defecto 1234.",
+                "da": "NetRemote-PIN, se radioens netværksindstillinger. Standard 1234.",
+                "ru": "PIN NetRemote, см. сетевые настройки радио. По умолчанию 1234.",
+                "pl": "PIN NetRemote, zobacz ustawienia sieciowe radia. Domyślnie 1234.",
+                "ko": "NetRemote PIN, 라디오의 네트워크 설정을 확인하세요. 기본값 1234.",
+                "ar": "رمز PIN لـ NetRemote، راجع إعدادات الشبكة في الراديو. الافتراضي 1234."
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval",
+                "nl": "Pollinterval",
+                "de": "Abfrageintervall",
+                "fr": "Intervalle d'interrogation",
+                "it": "Intervallo di polling",
+                "sv": "Uppdateringsintervall",
+                "no": "Oppdateringsintervall",
+                "es": "Intervalo de consulta",
+                "da": "Opdateringsinterval",
+                "ru": "Интервал опроса",
+                "pl": "Interwał odpytywania",
+                "ko": "폴링 간격",
+                "ar": "فترة الاستطلاع"
+              },
+              "value": 5,
+              "min": 2,
+              "max": 60,
+              "units": {
+                "en": "s",
+                "nl": "s",
+                "de": "s",
+                "fr": "s",
+                "it": "s",
+                "sv": "s",
+                "no": "s",
+                "es": "s",
+                "da": "s",
+                "ru": "с",
+                "pl": "s",
+                "ko": "초",
+                "ar": "ث"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "widgets": {
+    "noxon": {
+      "name": {
+        "en": "Noxon remote",
+        "nl": "Noxon-bediening",
+        "de": "Noxon-Fernbedienung",
+        "fr": "Télécommande Noxon",
+        "it": "Telecomando Noxon",
+        "sv": "Noxon-fjärrkontroll",
+        "no": "Noxon-fjernkontroll",
+        "es": "Mando Noxon",
+        "da": "Noxon-fjernbetjening",
+        "ru": "Пульт Noxon",
+        "pl": "Pilot Noxon",
+        "ko": "Noxon 리모컨",
+        "ar": "جهاز تحكم Noxon"
+      },
+      "height": 460,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "radio",
+          "type": "autocomplete",
+          "title": {
+            "en": "Radio",
+            "nl": "Radio",
+            "de": "Radio",
+            "fr": "Radio",
+            "it": "Radio",
+            "sv": "Radio",
+            "no": "Radio",
+            "es": "Radio",
+            "da": "Radio",
+            "ru": "Радио",
+            "pl": "Radio",
+            "ko": "라디오",
+            "ar": "الراديو"
+          }
+        }
+      ],
+      "api": {
+        "getState": {
+          "method": "GET",
+          "path": "/state"
+        },
+        "getLists": {
+          "method": "GET",
+          "path": "/lists"
+        },
+        "action": {
+          "method": "POST",
+          "path": "/action"
+        }
+      },
+      "id": "noxon"
+    }
+  },
+  "capabilities": {
+    "noxon_mode": {
+      "type": "enum",
+      "title": {
+        "en": "Source",
+        "nl": "Bron",
+        "de": "Quelle",
+        "fr": "Source",
+        "it": "Sorgente",
+        "sv": "Källa",
+        "no": "Kilde",
+        "es": "Fuente",
+        "da": "Kilde",
+        "ru": "Источник",
+        "pl": "Źródło",
+        "ko": "소스",
+        "ar": "المصدر"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/source.svg",
+      "values": [
+        {
+          "id": "ir",
+          "title": {
+            "en": "Internet radio",
+            "nl": "Internetradio",
+            "de": "Internetradio",
+            "fr": "Radio internet",
+            "it": "Radio internet",
+            "sv": "Internetradio",
+            "no": "Nettradio",
+            "es": "Radio por internet",
+            "da": "Netradio",
+            "ru": "Интернет-радио",
+            "pl": "Radio internetowe",
+            "ko": "인터넷 라디오",
+            "ar": "راديو الإنترنت"
+          }
+        },
+        {
+          "id": "music",
+          "title": {
+            "en": "Music player",
+            "nl": "Muziekspeler",
+            "de": "Musikplayer",
+            "fr": "Lecteur de musique",
+            "it": "Lettore musicale",
+            "sv": "Musikspelare",
+            "no": "Musikkspiller",
+            "es": "Reproductor de música",
+            "da": "Musikafspiller",
+            "ru": "Музыкальный плеер",
+            "pl": "Odtwarzacz muzyki",
+            "ko": "음악 플레이어",
+            "ar": "مشغل الموسيقى"
+          }
+        },
+        {
+          "id": "dab",
+          "title": {
+            "en": "DAB+",
+            "nl": "DAB+",
+            "de": "DAB+",
+            "fr": "DAB+",
+            "it": "DAB+",
+            "sv": "DAB+",
+            "no": "DAB+",
+            "es": "DAB+",
+            "da": "DAB+",
+            "ru": "DAB+",
+            "pl": "DAB+",
+            "ko": "DAB+",
+            "ar": "DAB+"
+          }
+        },
+        {
+          "id": "fm",
+          "title": {
+            "en": "FM",
+            "nl": "FM",
+            "de": "FM",
+            "fr": "FM",
+            "it": "FM",
+            "sv": "FM",
+            "no": "FM",
+            "es": "FM",
+            "da": "FM",
+            "ru": "FM",
+            "pl": "FM",
+            "ko": "FM",
+            "ar": "FM"
+          }
+        }
+      ]
+    },
+    "noxon_preset_dab": {
+      "type": "enum",
+      "title": {
+        "en": "DAB+ favourites",
+        "nl": "Favorieten DAB+",
+        "de": "DAB+-Favoriten",
+        "fr": "Favoris DAB+",
+        "it": "Preferiti DAB+",
+        "sv": "DAB+-favoriter",
+        "no": "DAB+-favoritter",
+        "es": "Favoritos DAB+",
+        "da": "DAB+-favoritter",
+        "ru": "Избранное DAB+",
+        "pl": "Ulubione DAB+",
+        "ko": "DAB+ 즐겨찾기",
+        "ar": "مفضلة DAB+"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/dab.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "p1",
+          "title": {
+            "en": "Preset 1",
+            "nl": "Voorkeuze 1",
+            "de": "Senderspeicher 1",
+            "fr": "Préréglage 1",
+            "it": "Preselezione 1",
+            "sv": "Förval 1",
+            "no": "Forhåndsvalg 1",
+            "es": "Presintonía 1",
+            "da": "Forvalg 1",
+            "ru": "Пресет 1",
+            "pl": "Pamięć 1",
+            "ko": "프리셋 1",
+            "ar": "الإعداد المسبق 1"
+          }
+        },
+        {
+          "id": "p2",
+          "title": {
+            "en": "Preset 2",
+            "nl": "Voorkeuze 2",
+            "de": "Senderspeicher 2",
+            "fr": "Préréglage 2",
+            "it": "Preselezione 2",
+            "sv": "Förval 2",
+            "no": "Forhåndsvalg 2",
+            "es": "Presintonía 2",
+            "da": "Forvalg 2",
+            "ru": "Пресет 2",
+            "pl": "Pamięć 2",
+            "ko": "프리셋 2",
+            "ar": "الإعداد المسبق 2"
+          }
+        },
+        {
+          "id": "p3",
+          "title": {
+            "en": "Preset 3",
+            "nl": "Voorkeuze 3",
+            "de": "Senderspeicher 3",
+            "fr": "Préréglage 3",
+            "it": "Preselezione 3",
+            "sv": "Förval 3",
+            "no": "Forhåndsvalg 3",
+            "es": "Presintonía 3",
+            "da": "Forvalg 3",
+            "ru": "Пресет 3",
+            "pl": "Pamięć 3",
+            "ko": "프리셋 3",
+            "ar": "الإعداد المسبق 3"
+          }
+        },
+        {
+          "id": "p4",
+          "title": {
+            "en": "Preset 4",
+            "nl": "Voorkeuze 4",
+            "de": "Senderspeicher 4",
+            "fr": "Préréglage 4",
+            "it": "Preselezione 4",
+            "sv": "Förval 4",
+            "no": "Forhåndsvalg 4",
+            "es": "Presintonía 4",
+            "da": "Forvalg 4",
+            "ru": "Пресет 4",
+            "pl": "Pamięć 4",
+            "ko": "프리셋 4",
+            "ar": "الإعداد المسبق 4"
+          }
+        },
+        {
+          "id": "p5",
+          "title": {
+            "en": "Preset 5",
+            "nl": "Voorkeuze 5",
+            "de": "Senderspeicher 5",
+            "fr": "Préréglage 5",
+            "it": "Preselezione 5",
+            "sv": "Förval 5",
+            "no": "Forhåndsvalg 5",
+            "es": "Presintonía 5",
+            "da": "Forvalg 5",
+            "ru": "Пресет 5",
+            "pl": "Pamięć 5",
+            "ko": "프리셋 5",
+            "ar": "الإعداد المسبق 5"
+          }
+        },
+        {
+          "id": "p6",
+          "title": {
+            "en": "Preset 6",
+            "nl": "Voorkeuze 6",
+            "de": "Senderspeicher 6",
+            "fr": "Préréglage 6",
+            "it": "Preselezione 6",
+            "sv": "Förval 6",
+            "no": "Forhåndsvalg 6",
+            "es": "Presintonía 6",
+            "da": "Forvalg 6",
+            "ru": "Пресет 6",
+            "pl": "Pamięć 6",
+            "ko": "프리셋 6",
+            "ar": "الإعداد المسبق 6"
+          }
+        },
+        {
+          "id": "p7",
+          "title": {
+            "en": "Preset 7",
+            "nl": "Voorkeuze 7",
+            "de": "Senderspeicher 7",
+            "fr": "Préréglage 7",
+            "it": "Preselezione 7",
+            "sv": "Förval 7",
+            "no": "Forhåndsvalg 7",
+            "es": "Presintonía 7",
+            "da": "Forvalg 7",
+            "ru": "Пресет 7",
+            "pl": "Pamięć 7",
+            "ko": "프리셋 7",
+            "ar": "الإعداد المسبق 7"
+          }
+        },
+        {
+          "id": "p8",
+          "title": {
+            "en": "Preset 8",
+            "nl": "Voorkeuze 8",
+            "de": "Senderspeicher 8",
+            "fr": "Préréglage 8",
+            "it": "Preselezione 8",
+            "sv": "Förval 8",
+            "no": "Forhåndsvalg 8",
+            "es": "Presintonía 8",
+            "da": "Forvalg 8",
+            "ru": "Пресет 8",
+            "pl": "Pamięć 8",
+            "ko": "프리셋 8",
+            "ar": "الإعداد المسبق 8"
+          }
+        },
+        {
+          "id": "p9",
+          "title": {
+            "en": "Preset 9",
+            "nl": "Voorkeuze 9",
+            "de": "Senderspeicher 9",
+            "fr": "Préréglage 9",
+            "it": "Preselezione 9",
+            "sv": "Förval 9",
+            "no": "Forhåndsvalg 9",
+            "es": "Presintonía 9",
+            "da": "Forvalg 9",
+            "ru": "Пресет 9",
+            "pl": "Pamięć 9",
+            "ko": "프리셋 9",
+            "ar": "الإعداد المسبق 9"
+          }
+        },
+        {
+          "id": "p10",
+          "title": {
+            "en": "Preset 10",
+            "nl": "Voorkeuze 10",
+            "de": "Senderspeicher 10",
+            "fr": "Préréglage 10",
+            "it": "Preselezione 10",
+            "sv": "Förval 10",
+            "no": "Forhåndsvalg 10",
+            "es": "Presintonía 10",
+            "da": "Forvalg 10",
+            "ru": "Пресет 10",
+            "pl": "Pamięć 10",
+            "ko": "프리셋 10",
+            "ar": "الإعداد المسبق 10"
+          }
+        }
+      ]
+    },
+    "noxon_preset_fm": {
+      "type": "enum",
+      "title": {
+        "en": "FM favourites",
+        "nl": "Favorieten FM",
+        "de": "FM-Favoriten",
+        "fr": "Favoris FM",
+        "it": "Preferiti FM",
+        "sv": "FM-favoriter",
+        "no": "FM-favoritter",
+        "es": "Favoritos FM",
+        "da": "FM-favoritter",
+        "ru": "Избранное FM",
+        "pl": "Ulubione FM",
+        "ko": "FM 즐겨찾기",
+        "ar": "مفضلة FM"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/fm.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "p1",
+          "title": {
+            "en": "Preset 1",
+            "nl": "Voorkeuze 1",
+            "de": "Senderspeicher 1",
+            "fr": "Préréglage 1",
+            "it": "Preselezione 1",
+            "sv": "Förval 1",
+            "no": "Forhåndsvalg 1",
+            "es": "Presintonía 1",
+            "da": "Forvalg 1",
+            "ru": "Пресет 1",
+            "pl": "Pamięć 1",
+            "ko": "프리셋 1",
+            "ar": "الإعداد المسبق 1"
+          }
+        },
+        {
+          "id": "p2",
+          "title": {
+            "en": "Preset 2",
+            "nl": "Voorkeuze 2",
+            "de": "Senderspeicher 2",
+            "fr": "Préréglage 2",
+            "it": "Preselezione 2",
+            "sv": "Förval 2",
+            "no": "Forhåndsvalg 2",
+            "es": "Presintonía 2",
+            "da": "Forvalg 2",
+            "ru": "Пресет 2",
+            "pl": "Pamięć 2",
+            "ko": "프리셋 2",
+            "ar": "الإعداد المسبق 2"
+          }
+        },
+        {
+          "id": "p3",
+          "title": {
+            "en": "Preset 3",
+            "nl": "Voorkeuze 3",
+            "de": "Senderspeicher 3",
+            "fr": "Préréglage 3",
+            "it": "Preselezione 3",
+            "sv": "Förval 3",
+            "no": "Forhåndsvalg 3",
+            "es": "Presintonía 3",
+            "da": "Forvalg 3",
+            "ru": "Пресет 3",
+            "pl": "Pamięć 3",
+            "ko": "프리셋 3",
+            "ar": "الإعداد المسبق 3"
+          }
+        },
+        {
+          "id": "p4",
+          "title": {
+            "en": "Preset 4",
+            "nl": "Voorkeuze 4",
+            "de": "Senderspeicher 4",
+            "fr": "Préréglage 4",
+            "it": "Preselezione 4",
+            "sv": "Förval 4",
+            "no": "Forhåndsvalg 4",
+            "es": "Presintonía 4",
+            "da": "Forvalg 4",
+            "ru": "Пресет 4",
+            "pl": "Pamięć 4",
+            "ko": "프리셋 4",
+            "ar": "الإعداد المسبق 4"
+          }
+        },
+        {
+          "id": "p5",
+          "title": {
+            "en": "Preset 5",
+            "nl": "Voorkeuze 5",
+            "de": "Senderspeicher 5",
+            "fr": "Préréglage 5",
+            "it": "Preselezione 5",
+            "sv": "Förval 5",
+            "no": "Forhåndsvalg 5",
+            "es": "Presintonía 5",
+            "da": "Forvalg 5",
+            "ru": "Пресет 5",
+            "pl": "Pamięć 5",
+            "ko": "프리셋 5",
+            "ar": "الإعداد المسبق 5"
+          }
+        },
+        {
+          "id": "p6",
+          "title": {
+            "en": "Preset 6",
+            "nl": "Voorkeuze 6",
+            "de": "Senderspeicher 6",
+            "fr": "Préréglage 6",
+            "it": "Preselezione 6",
+            "sv": "Förval 6",
+            "no": "Forhåndsvalg 6",
+            "es": "Presintonía 6",
+            "da": "Forvalg 6",
+            "ru": "Пресет 6",
+            "pl": "Pamięć 6",
+            "ko": "프리셋 6",
+            "ar": "الإعداد المسبق 6"
+          }
+        },
+        {
+          "id": "p7",
+          "title": {
+            "en": "Preset 7",
+            "nl": "Voorkeuze 7",
+            "de": "Senderspeicher 7",
+            "fr": "Préréglage 7",
+            "it": "Preselezione 7",
+            "sv": "Förval 7",
+            "no": "Forhåndsvalg 7",
+            "es": "Presintonía 7",
+            "da": "Forvalg 7",
+            "ru": "Пресет 7",
+            "pl": "Pamięć 7",
+            "ko": "프리셋 7",
+            "ar": "الإعداد المسبق 7"
+          }
+        },
+        {
+          "id": "p8",
+          "title": {
+            "en": "Preset 8",
+            "nl": "Voorkeuze 8",
+            "de": "Senderspeicher 8",
+            "fr": "Préréglage 8",
+            "it": "Preselezione 8",
+            "sv": "Förval 8",
+            "no": "Forhåndsvalg 8",
+            "es": "Presintonía 8",
+            "da": "Forvalg 8",
+            "ru": "Пресет 8",
+            "pl": "Pamięć 8",
+            "ko": "프리셋 8",
+            "ar": "الإعداد المسبق 8"
+          }
+        },
+        {
+          "id": "p9",
+          "title": {
+            "en": "Preset 9",
+            "nl": "Voorkeuze 9",
+            "de": "Senderspeicher 9",
+            "fr": "Préréglage 9",
+            "it": "Preselezione 9",
+            "sv": "Förval 9",
+            "no": "Forhåndsvalg 9",
+            "es": "Presintonía 9",
+            "da": "Forvalg 9",
+            "ru": "Пресет 9",
+            "pl": "Pamięć 9",
+            "ko": "프리셋 9",
+            "ar": "الإعداد المسبق 9"
+          }
+        },
+        {
+          "id": "p10",
+          "title": {
+            "en": "Preset 10",
+            "nl": "Voorkeuze 10",
+            "de": "Senderspeicher 10",
+            "fr": "Préréglage 10",
+            "it": "Preselezione 10",
+            "sv": "Förval 10",
+            "no": "Forhåndsvalg 10",
+            "es": "Presintonía 10",
+            "da": "Forvalg 10",
+            "ru": "Пресет 10",
+            "pl": "Pamięć 10",
+            "ko": "프리셋 10",
+            "ar": "الإعداد المسبق 10"
+          }
+        }
+      ]
+    },
+    "noxon_preset_ir": {
+      "type": "enum",
+      "title": {
+        "en": "Internet radio favourites",
+        "nl": "Favorieten internetradio",
+        "de": "Internetradio-Favoriten",
+        "fr": "Favoris radio internet",
+        "it": "Preferiti radio internet",
+        "sv": "Internetradiofavoriter",
+        "no": "Nettradiofavoritter",
+        "es": "Favoritos de radio por internet",
+        "da": "Netradiofavoritter",
+        "ru": "Избранное интернет-радио",
+        "pl": "Ulubione radia internetowego",
+        "ko": "인터넷 라디오 즐겨찾기",
+        "ar": "مفضلة راديو الإنترنت"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "icon": "/assets/source.svg",
+      "insights": false,
+      "values": [
+        {
+          "id": "p1",
+          "title": {
+            "en": "Preset 1",
+            "nl": "Voorkeuze 1",
+            "de": "Senderspeicher 1",
+            "fr": "Préréglage 1",
+            "it": "Preselezione 1",
+            "sv": "Förval 1",
+            "no": "Forhåndsvalg 1",
+            "es": "Presintonía 1",
+            "da": "Forvalg 1",
+            "ru": "Пресет 1",
+            "pl": "Pamięć 1",
+            "ko": "프리셋 1",
+            "ar": "الإعداد المسبق 1"
+          }
+        },
+        {
+          "id": "p2",
+          "title": {
+            "en": "Preset 2",
+            "nl": "Voorkeuze 2",
+            "de": "Senderspeicher 2",
+            "fr": "Préréglage 2",
+            "it": "Preselezione 2",
+            "sv": "Förval 2",
+            "no": "Forhåndsvalg 2",
+            "es": "Presintonía 2",
+            "da": "Forvalg 2",
+            "ru": "Пресет 2",
+            "pl": "Pamięć 2",
+            "ko": "프리셋 2",
+            "ar": "الإعداد المسبق 2"
+          }
+        },
+        {
+          "id": "p3",
+          "title": {
+            "en": "Preset 3",
+            "nl": "Voorkeuze 3",
+            "de": "Senderspeicher 3",
+            "fr": "Préréglage 3",
+            "it": "Preselezione 3",
+            "sv": "Förval 3",
+            "no": "Forhåndsvalg 3",
+            "es": "Presintonía 3",
+            "da": "Forvalg 3",
+            "ru": "Пресет 3",
+            "pl": "Pamięć 3",
+            "ko": "프리셋 3",
+            "ar": "الإعداد المسبق 3"
+          }
+        },
+        {
+          "id": "p4",
+          "title": {
+            "en": "Preset 4",
+            "nl": "Voorkeuze 4",
+            "de": "Senderspeicher 4",
+            "fr": "Préréglage 4",
+            "it": "Preselezione 4",
+            "sv": "Förval 4",
+            "no": "Forhåndsvalg 4",
+            "es": "Presintonía 4",
+            "da": "Forvalg 4",
+            "ru": "Пресет 4",
+            "pl": "Pamięć 4",
+            "ko": "프리셋 4",
+            "ar": "الإعداد المسبق 4"
+          }
+        },
+        {
+          "id": "p5",
+          "title": {
+            "en": "Preset 5",
+            "nl": "Voorkeuze 5",
+            "de": "Senderspeicher 5",
+            "fr": "Préréglage 5",
+            "it": "Preselezione 5",
+            "sv": "Förval 5",
+            "no": "Forhåndsvalg 5",
+            "es": "Presintonía 5",
+            "da": "Forvalg 5",
+            "ru": "Пресет 5",
+            "pl": "Pamięć 5",
+            "ko": "프리셋 5",
+            "ar": "الإعداد المسبق 5"
+          }
+        },
+        {
+          "id": "p6",
+          "title": {
+            "en": "Preset 6",
+            "nl": "Voorkeuze 6",
+            "de": "Senderspeicher 6",
+            "fr": "Préréglage 6",
+            "it": "Preselezione 6",
+            "sv": "Förval 6",
+            "no": "Forhåndsvalg 6",
+            "es": "Presintonía 6",
+            "da": "Forvalg 6",
+            "ru": "Пресет 6",
+            "pl": "Pamięć 6",
+            "ko": "프리셋 6",
+            "ar": "الإعداد المسبق 6"
+          }
+        },
+        {
+          "id": "p7",
+          "title": {
+            "en": "Preset 7",
+            "nl": "Voorkeuze 7",
+            "de": "Senderspeicher 7",
+            "fr": "Préréglage 7",
+            "it": "Preselezione 7",
+            "sv": "Förval 7",
+            "no": "Forhåndsvalg 7",
+            "es": "Presintonía 7",
+            "da": "Forvalg 7",
+            "ru": "Пресет 7",
+            "pl": "Pamięć 7",
+            "ko": "프리셋 7",
+            "ar": "الإعداد المسبق 7"
+          }
+        },
+        {
+          "id": "p8",
+          "title": {
+            "en": "Preset 8",
+            "nl": "Voorkeuze 8",
+            "de": "Senderspeicher 8",
+            "fr": "Préréglage 8",
+            "it": "Preselezione 8",
+            "sv": "Förval 8",
+            "no": "Forhåndsvalg 8",
+            "es": "Presintonía 8",
+            "da": "Forvalg 8",
+            "ru": "Пресет 8",
+            "pl": "Pamięć 8",
+            "ko": "프리셋 8",
+            "ar": "الإعداد المسبق 8"
+          }
+        },
+        {
+          "id": "p9",
+          "title": {
+            "en": "Preset 9",
+            "nl": "Voorkeuze 9",
+            "de": "Senderspeicher 9",
+            "fr": "Préréglage 9",
+            "it": "Preselezione 9",
+            "sv": "Förval 9",
+            "no": "Forhåndsvalg 9",
+            "es": "Presintonía 9",
+            "da": "Forvalg 9",
+            "ru": "Пресет 9",
+            "pl": "Pamięć 9",
+            "ko": "프리셋 9",
+            "ar": "الإعداد المسبق 9"
+          }
+        },
+        {
+          "id": "p10",
+          "title": {
+            "en": "Preset 10",
+            "nl": "Voorkeuze 10",
+            "de": "Senderspeicher 10",
+            "fr": "Préréglage 10",
+            "it": "Preselezione 10",
+            "sv": "Förval 10",
+            "no": "Forhåndsvalg 10",
+            "es": "Presintonía 10",
+            "da": "Forvalg 10",
+            "ru": "Пресет 10",
+            "pl": "Pamięć 10",
+            "ko": "프리셋 10",
+            "ar": "الإعداد المسبق 10"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Lägg till din Noxon",
+    "intro": "Radioapparater i ditt nätverk hittas automatiskt via UPnP.",
+    "ip": "IP-adress",
+    "pin": "PIN",
+    "pin_hint": "NetRemote-PIN (standard 1234). Ändra och sök igen vid behov.",
+    "connect": "Anslut",
+    "found": "Hittade radioapparater",
+    "searching": "Söker…",
+    "none_found": "Inga radioapparater hittades. Är radion på och i samma nätverk?",
+    "rescan": "Sök igen",
+    "manual": "Eller ange en IP-adress",
+    "add": "Lägg till",
+    "use": "Använd",
+    "already": "redan tillagd",
+    "this_radio": "den här radion",
+    "pin_needed": "annan PIN krävs",
+    "no_ip": "Ange en IP-adress."
+  },
+  "error": {
+    "unreachable": "Radion går inte att nå",
+    "wrong_pin": "Fel PIN",
+    "mode_not_supported": "Den här radion har inte den källan",
+    "station_not_found": "Stationen hittades inte, kör en DAB-sökning",
+    "other_radio": "Det är en annan radio",
+    "preset_empty": "Den här favoriten är tom"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Favoriter",
+    "scan": "Sök",
+    "scanning": "Söker…",
+    "choose_station": "Välj en station…",
+    "off": "Av"
+  },
+  "settings": {
+    "title": "Logg",
+    "intro": "Vad appen har gjort sedan den startade, det senaste längst ned. Sparas bara i minnet, så den är tom efter en omstart.",
+    "enabled": "För logg",
+    "refresh": "Uppdatera",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "clear": "Rensa",
+    "confirm_clear": "Rensa loggen?",
+    "empty": "Loggen är tom.",
+    "size": "__size__ av __max__ används; de äldsta raderna tas bort automatiskt."
+  }
+}

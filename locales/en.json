@@ -1,0 +1,50 @@
+{
+  "pair": {
+    "title": "Add your Noxon",
+    "intro": "Radios on your network are found automatically via UPnP.",
+    "ip": "IP address",
+    "pin": "PIN",
+    "pin_hint": "NetRemote PIN (default 1234). Change it and search again if needed.",
+    "connect": "Connect",
+    "found": "Found radios",
+    "searching": "Searching...",
+    "none_found": "No radios found. Is the radio on and on the same network?",
+    "rescan": "Search again",
+    "manual": "Or enter an IP address",
+    "add": "Add",
+    "use": "Use",
+    "already": "already added",
+    "this_radio": "this radio",
+    "pin_needed": "other PIN needed",
+    "no_ip": "Please enter an IP address."
+  },
+  "error": {
+    "unreachable": "Radio not reachable",
+    "wrong_pin": "Wrong PIN",
+    "mode_not_supported": "This radio doesn't have that source",
+    "station_not_found": "Station not found, run a DAB scan",
+    "other_radio": "That is a different radio",
+    "preset_empty": "This favourite is empty"
+  },
+  "widget": {
+    "fm": "FM",
+    "dab": "DAB+",
+    "presets": "Presets",
+    "scan": "Scan",
+    "scanning": "Scanning…",
+    "choose_station": "Choose a station…",
+    "off": "Off"
+  },
+  "settings": {
+    "title": "Log",
+    "intro": "What the app did since it started, newest at the bottom. Kept in memory only, so it is empty after a restart.",
+    "enabled": "Keep a log",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "copied": "Copied",
+    "clear": "Clear",
+    "confirm_clear": "Clear the log?",
+    "empty": "The log is empty.",
+    "size": "__size__ of __max__ used; the oldest lines are removed automatically."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "be.lukdg.noxon",
+  "version": "2026.1127.0",
+  "description": "Local control of Noxon (Frontier Silicon) internet radios for Homey",
+  "main": "app.js",
+  "author": "Luk De Groote <luk@lukdg.be>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "test": "node test/probe.js",
+    "discover": "node test/discover.js",
+    "dab": "node test/dab.js"
+  },
+  "dependencies": {}
+}

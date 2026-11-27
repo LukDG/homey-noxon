@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <style>
+    #log {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: rgba(127, 127, 127, .08);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 60vh;
+      overflow: auto;
+      margin: 0;
+    }
+    #log .ERROR { color: #e53935; }
+    .buttons { display: flex; gap: 8px; margin: 12px 0; }
+    .buttons button { flex: 1; }
+    #size { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header class="homey-header">
+    <h1 class="homey-title" data-i18n="settings.title"></h1>
+    <p class="homey-subtitle" data-i18n="settings.intro"></p>
+  </header>
+
+  <fieldset class="homey-form-fieldset">
+    <label class="homey-form-checkbox">
+      <input class="homey-form-checkbox-input" id="enabled" type="checkbox" />
+      <span class="homey-form-checkbox-checkmark"></span>
+      <span class="homey-form-checkbox-text" data-i18n="settings.enabled"></span>
+    </label>
+  </fieldset>
+
+  <div class="buttons">
+    <button id="refresh" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
+    <button id="copy" class="homey-button-secondary-shadow" data-i18n="settings.copy"></button>
+    <button id="clear" class="homey-button-danger-shadow" data-i18n="settings.clear"></button>
+  </div>
+
+  <div id="size"></div>
+  <pre id="log"></pre>
+
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      var logEl = document.getElementById('log');
+      var sizeEl = document.getElementById('size');
+      var enabledEl = document.getElementById('enabled');
+      var lastText = '';
+
+      function kb(bytes) { return Math.round(bytes / 1024) + ' kB'; }
+
+      function render(res) {
+        lastText = res.text || '';
+        enabledEl.checked = res.enabled;
+        sizeEl.textContent = Homey.__('settings.size', { size: kb(res.size), max: kb(res.maxSize) });
+        logEl.innerHTML = '';
+        if (!lastText.trim()) {
+          logEl.textContent = Homey.__('settings.empty');
+          return;
+        }
+        lastText.trim().split('\n').forEach(function (line) {
+          var div = document.createElement('div');
+          if (line.indexOf(' ERROR ') !== -1) div.className = 'ERROR';
+          div.textContent = line;
+          logEl.appendChild(div);
+        });
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      function load() {
+        Homey.api('GET', '/log', null, function (err, res) {
+          if (err) return Homey.alert(err.message || String(err));
+          render(res);
+        });
+      }
+
+      enabledEl.addEventListener('change', function () {
+        Homey.set('logEnabled', enabledEl.checked, function (err) {
+          if (err) Homey.alert(err.message || String(err));
+        });
+      });
+
+      document.getElementById('refresh').addEventListener('click', load);
+
+      document.getElementById('copy').addEventListener('click', function () {
+        var btn = this;
+        var done = function () {
+          btn.textContent = Homey.__('settings.copied');
+          setTimeout(function () { btn.textContent = Homey.__('settings.copy'); }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lastText).then(done).catch(function () {});
+        } else {
+          var range = document.createRange();
+          range.selectNodeContents(logEl);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('copy');
+          done();
+        }
+      });
+
+      document.getElementById('clear').addEventListener('click', function () {
+        Homey.confirm(Homey.__('settings.confirm_clear'), 'warning', function (err, yes) {
+          if (err || !yes) return;
+          Homey.api('DELETE', '/log', null, function (err2) {
+            if (err2) return Homey.alert(err2.message || String(err2));
+            load();
+          });
+        });
+      });
+
+      load();
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

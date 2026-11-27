@@ -1,0 +1,59 @@
+{
+  "name": {
+    "en": "Noxon radio",
+    "nl": "Noxon-radio",
+    "de": "Noxon-Radio",
+    "fr": "Radio Noxon",
+    "it": "Radio Noxon",
+    "sv": "Noxon-radio",
+    "no": "Noxon-radio",
+    "es": "Radio Noxon",
+    "da": "Noxon-radio",
+    "ru": "Радио Noxon",
+    "pl": "Radio Noxon",
+    "ko": "Noxon 라디오",
+    "ar": "راديو Noxon"
+  },
+  "class": "speaker",
+  "capabilities": [
+    "onoff",
+    "volume_set",
+    "volume_mute",
+    "speaker_playing",
+    "speaker_prev",
+    "speaker_next",
+    "speaker_track",
+    "speaker_artist",
+    "speaker_album",
+    "noxon_mode",
+    "noxon_preset_ir",
+    "noxon_preset_dab",
+    "noxon_preset_fm"
+  ],
+  "capabilitiesOptions": {
+    "volume_set": {
+      "decimals": 2
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "start"
+    }
+  ],
+  "repair": [
+    {
+      "id": "repair"
+    }
+  ]
+}
