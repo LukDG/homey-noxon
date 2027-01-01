@@ -29,7 +29,7 @@
   "widget": {
     "fm": "FM",
     "dab": "DAB+",
-    "presets": "Presets",
+    "presets": "Favourites",
     "scan": "Scan",
     "scanning": "Scanning…",
     "choose_station": "Choose a station…",
@@ -45,6 +45,19 @@
     "clear": "Clear",
     "confirm_clear": "Clear the log?",
     "empty": "The log is empty.",
-    "size": "__size__ of __max__ used; the oldest lines are removed automatically."
+    "size": "__size__ of __max__ used; the oldest lines are removed automatically.",
+    "tab_radios": "Radios",
+    "tab_settings": "Settings",
+    "tab_log": "Log",
+    "radios_empty": "No radios added yet. Add your Noxon via Devices.",
+    "status": "Status",
+    "on": "On",
+    "standby": "Standby",
+    "offline": "Not reachable",
+    "ip": "IP address",
+    "source": "Source",
+    "playing": "Playing",
+    "firmware": "Firmware",
+    "radio_id": "Radio ID"
   }
 }

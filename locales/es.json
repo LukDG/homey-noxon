@@ -45,6 +45,19 @@
     "clear": "Borrar",
     "confirm_clear": "¿Borrar el registro?",
     "empty": "El registro está vacío.",
-    "size": "__size__ de __max__ en uso; las líneas más antiguas se eliminan automáticamente."
+    "size": "__size__ de __max__ en uso; las líneas más antiguas se eliminan automáticamente.",
+    "tab_radios": "Radios",
+    "tab_settings": "Ajustes",
+    "tab_log": "Registro",
+    "radios_empty": "Aún no hay radios añadidas. Añade tu Noxon en Dispositivos.",
+    "status": "Estado",
+    "on": "Encendida",
+    "standby": "En espera",
+    "offline": "No accesible",
+    "ip": "Dirección IP",
+    "source": "Fuente",
+    "playing": "Reproduciendo",
+    "firmware": "Firmware",
+    "radio_id": "ID de la radio"
   }
 }

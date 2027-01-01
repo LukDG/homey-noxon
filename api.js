@@ -2,6 +2,10 @@
 
 // Web API used by the app settings page (settings/index.html)
 module.exports = {
+  async getStatus({ homey }) {
+    return homey.drivers.getDriver('radio').getDevices().map(d => d.getSettingsInfo());
+  },
+
   async getLog({ homey }) {
     const logger = homey.app.logger;
     return {

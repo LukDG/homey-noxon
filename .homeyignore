@@ -1,2 +1,6 @@
-test/
 README.md
+VERSIONING.md
+CHANGELOG.md
+scripts/
+test/
+*.zip

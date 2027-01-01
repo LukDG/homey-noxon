@@ -29,7 +29,7 @@
   "widget": {
     "fm": "FM",
     "dab": "DAB+",
-    "presets": "Voorkeuzes",
+    "presets": "Favorieten",
     "scan": "Scan",
     "scanning": "Bezig…",
     "choose_station": "Kies een zender…",
@@ -45,6 +45,19 @@
     "clear": "Wissen",
     "confirm_clear": "Het logboek wissen?",
     "empty": "Het logboek is leeg.",
-    "size": "__size__ van __max__ gebruikt; de oudste regels worden automatisch verwijderd."
+    "size": "__size__ van __max__ gebruikt; de oudste regels worden automatisch verwijderd.",
+    "tab_radios": "Radio's",
+    "tab_settings": "Instellingen",
+    "tab_log": "Logboek",
+    "radios_empty": "Nog geen radio's toegevoegd. Voeg je Noxon toe via Apparaten.",
+    "status": "Status",
+    "on": "Aan",
+    "standby": "Stand-by",
+    "offline": "Niet bereikbaar",
+    "ip": "IP-adres",
+    "source": "Bron",
+    "playing": "Speelt",
+    "firmware": "Firmware",
+    "radio_id": "Radio-ID"
   }
 }

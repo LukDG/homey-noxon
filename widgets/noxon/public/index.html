@@ -4,34 +4,29 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <style>
+    /* Homey widget variables: follow the light and dark theme automatically */
     :root {
-      --bg: #ffffff;
-      --fg: #1c1c1e;
-      --muted: #8a8a8e;
-      --chip: #f0f0f3;
-      --chip-fg: #1c1c1e;
-      --accent: #e30613;
-      --accent-fg: #ffffff;
-      --line: rgba(0, 0, 0, .08);
+      --fg: var(--homey-text-color, #1c1c1e);
+      --muted: var(--homey-text-color-light, #8a8a8e);
+      --chip: rgba(127, 127, 127, .15);
+      --accent: var(--homey-color-highlight, #0082fa);
+      --accent-fg: var(--homey-color-white, #fff);
+      --line: rgba(127, 127, 127, .22);
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
-    }
-    html.homey-dark-mode { --bg: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --chip: #2c2c2e; --chip-fg: #f2f2f7; --line: rgba(255, 255, 255, .1); }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
-      font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    #app { padding: 14px; }
+    html, body { margin: 0; padding: 0; color: var(--fg);
+      font-size: var(--homey-font-size-default, 14px); line-height: 1.35; }
+    #app { padding: var(--homey-su-4, 16px); }
     .row { display: flex; align-items: center; gap: 8px; }
     .between { justify-content: space-between; }
     .name { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
-    .dot.on { background: #34c759; }
+    .dot.on { background: var(--homey-color-success, #34c759); }
     .np { margin: 12px 0 10px; min-height: 40px; }
     .np .t1 { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .np .t2 { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    button { font: inherit; color: var(--chip-fg); background: var(--chip); border: 0; border-radius: 10px;
+    button { font: inherit; color: var(--fg); background: var(--chip); border: 0; border-radius: 10px;
       padding: 8px 10px; cursor: pointer; transition: transform .08s, opacity .2s; }
     button:active { transform: scale(.96); }
     button.sel { background: var(--accent); color: var(--accent-fg); }
@@ -46,18 +41,19 @@
     select { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--chip); border: 0; border-radius: 10px; padding: 8px; }
     .freq { font-size: 22px; font-weight: 600; min-width: 110px; text-align: center; font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
-    .err { color: var(--accent); font-size: 12px; min-height: 16px; margin-top: 6px; }
+    .err { color: var(--homey-color-danger, #e53935); font-size: 12px; margin-top: 8px; }
+    .err:empty { display: none; }
     .off .needs-on { opacity: .35; pointer-events: none; }
   </style>
 </head>
-<body>
+<body class="homey-widget-full">
   <div id="app">
     <div class="row between">
       <div class="row" style="min-width:0">
         <span id="dot" class="dot"></span>
         <span id="name" class="name">Noxon</span>
       </div>
-      <button id="power" class="icon" title="Power">
+      <button id="power" class="icon">
         <svg viewBox="0 0 24 24"><path d="M11 2h2v10h-2zM6.3 5.3l1.4 1.4A7 7 0 1 0 16.3 6.7l1.4-1.4A9 9 0 1 1 6.3 5.3z"/></svg>
       </button>
     </div>
@@ -98,7 +94,7 @@
       </div>
 
       <div id="presetBox" class="section hidden">
-        <div class="label" data-t="presets">Voorkeuzes</div>
+        <div class="label" data-t="presets">Favourites</div>
         <div id="presets" class="chips"></div>
       </div>
     </div>
@@ -114,6 +110,8 @@
       var listsModeKey = null;
       var draggingVolume = false;
       var busy = 0;
+      var wasScanning = false;
+      var shownFavourite = null;
 
       var $ = function (id) { return document.getElementById(id); };
       var t = function (key, fallback) {
@@ -147,7 +145,7 @@
         $('name').textContent = state.name;
         $('dot').className = 'dot' + (state.available && state.on ? ' on' : '');
         $('app').className = state.on ? '' : 'off';
-        $('t1').textContent = state.on ? (state.artist || '') || ' ' : t('off', 'Uit');
+        $('t1').textContent = state.on ? (state.artist || '') || ' ' : t('off', 'Off');
         $('t2').textContent = state.on ? (state.track && state.track !== state.artist ? state.track : ' ') : ' ';
         $('power').className = 'icon' + (state.on ? ' sel' : '');
         $('mute').className = 'icon' + (state.mute ? ' sel' : '');
@@ -172,19 +170,23 @@
         $('dabBox').classList.toggle('hidden', state.modeType !== 'dab');
         if (typeof state.frequency === 'number') $('freq').textContent = state.frequency.toFixed(2) + ' MHz';
         $('scan').disabled = !!state.dabScanning;
-        $('scan').textContent = state.dabScanning ? t('scanning', 'Bezig…') : t('scan', 'Scan');
+        $('scan').textContent = state.dabScanning ? t('scanning', 'Scanning…') : t('scan', 'Scan');
 
-        if (state.modeKey !== listsModeKey) loadLists();
+        // reload favourites and stations after a source change or a finished DAB scan
+        if (state.modeKey !== listsModeKey || (wasScanning && !state.dabScanning)) loadLists();
+        else if (state.favourite !== shownFavourite) renderLists();
+        wasScanning = !!state.dabScanning;
         resize();
       }
 
       function renderLists() {
         var p = $('presets');
+        shownFavourite = state ? state.favourite : null;
         p.innerHTML = '';
         (lists.presets || []).forEach(function (pr) {
           var b = document.createElement('button');
           b.textContent = (pr.key + 1) + '. ' + pr.name;
-          if (state && pr.name === state.artist) b.className = 'sel';
+          if (state && pr.key + 1 === state.favourite) b.className = 'sel';
           b.onclick = function () { act('preset', pr.key + 1); };
           p.appendChild(b);
         });
@@ -193,7 +195,7 @@
         var s = $('stations');
         s.innerHTML = '';
         var ph = document.createElement('option');
-        ph.textContent = t('choose_station', 'Kies een zender…');
+        ph.textContent = t('choose_station', 'Choose a station…');
         ph.value = '';
         s.appendChild(ph);
         (lists.stations || []).forEach(function (st, i) {
@@ -218,6 +220,7 @@
         if (busy > 0) return;
         Homey.api('GET', '/state' + q()).then(function (res) {
           state = res;
+          showError('');
           render();
         }).catch(showError);
       }
@@ -258,7 +261,11 @@
         Homey.ready();
       });
 
-      setInterval(refresh, 2500);
+      // live updates from the app, plus a slow refresh as a safety net
+      Homey.on('noxon_state', function (event) {
+        if (!radioId || !event || event.id === radioId) refresh();
+      });
+      setInterval(refresh, 30000);
       setInterval(loadLists, 60000);
     }
   </script>

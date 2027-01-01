@@ -4,91 +4,203 @@
   <meta charset="utf-8" />
   <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
   <style>
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid rgba(127, 127, 127, .25); margin: 0 0 16px; }
+    .tab {
+      flex: 1; padding: 10px 6px; background: none; border: 0; border-bottom: 2px solid transparent;
+      font: inherit; font-weight: 500; color: inherit; opacity: .6; cursor: pointer;
+    }
+    .tab.active { opacity: 1; border-bottom-color: var(--homey-color-blue-500, #00a1ff); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .radio { border-radius: 10px; background: rgba(127, 127, 127, .08); padding: 12px; margin-bottom: 10px; }
+    .radio-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #e53935; flex: none; }
+    .dot.on { background: #34c759; }
+    .dot.standby { background: #ff9f0a; }
+    .radio dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: 13px; }
+    .radio dt { opacity: .6; }
+    .radio dd { margin: 0; word-break: break-word; }
+
     #log {
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 11px;
-      line-height: 1.4;
-      white-space: pre-wrap;
-      word-break: break-word;
-      background: rgba(127, 127, 127, .08);
-      border-radius: 8px;
-      padding: 10px;
-      max-height: 60vh;
-      overflow: auto;
-      margin: 0;
+      font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; line-height: 1.4;
+      white-space: pre-wrap; word-break: break-word; background: rgba(127, 127, 127, .08);
+      border-radius: 8px; padding: 10px; max-height: 60vh; overflow: auto; margin: 0;
     }
     #log .ERROR { color: #e53935; }
     .buttons { display: flex; gap: 8px; margin: 12px 0; }
     .buttons button { flex: 1; }
-    #size { font-size: 12px; opacity: .7; margin-bottom: 8px; }
+    .hint { font-size: 12px; opacity: .7; margin: 6px 0 12px; }
   </style>
 </head>
 <body>
   <header class="homey-header">
-    <h1 class="homey-title" data-i18n="settings.title"></h1>
-    <p class="homey-subtitle" data-i18n="settings.intro"></p>
+    <h1 class="homey-title">Noxon</h1>
   </header>
 
-  <fieldset class="homey-form-fieldset">
-    <label class="homey-form-checkbox">
-      <input class="homey-form-checkbox-input" id="enabled" type="checkbox" />
-      <span class="homey-form-checkbox-checkmark"></span>
-      <span class="homey-form-checkbox-text" data-i18n="settings.enabled"></span>
-    </label>
-  </fieldset>
+  <nav class="tabs">
+    <button class="tab active" data-tab="radios" data-i18n="settings.tab_radios"></button>
+    <button class="tab" data-tab="options" data-i18n="settings.tab_settings"></button>
+    <button class="tab" data-tab="log" data-i18n="settings.tab_log"></button>
+  </nav>
 
-  <div class="buttons">
-    <button id="refresh" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
-    <button id="copy" class="homey-button-secondary-shadow" data-i18n="settings.copy"></button>
-    <button id="clear" class="homey-button-danger-shadow" data-i18n="settings.clear"></button>
-  </div>
+  <!-- Radios -->
+  <section id="panel-radios" class="panel active">
+    <div id="radios"></div>
+    <div class="buttons">
+      <button id="radios-refresh" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
+    </div>
+  </section>
 
-  <div id="size"></div>
-  <pre id="log"></pre>
+  <!-- Settings -->
+  <section id="panel-options" class="panel">
+    <fieldset class="homey-form-fieldset">
+      <legend class="homey-form-legend" data-i18n="settings.title"></legend>
+      <label class="homey-form-checkbox">
+        <input class="homey-form-checkbox-input" id="enabled" type="checkbox" />
+        <span class="homey-form-checkbox-checkmark"></span>
+        <span class="homey-form-checkbox-text" data-i18n="settings.enabled"></span>
+      </label>
+      <p class="hint" data-i18n="settings.intro"></p>
+      <p class="hint" id="size"></p>
+      <div class="buttons">
+        <button id="clear" class="homey-button-danger-shadow" data-i18n="settings.clear"></button>
+      </div>
+    </fieldset>
+  </section>
+
+  <!-- Log -->
+  <section id="panel-log" class="panel">
+    <div class="buttons">
+      <button id="refresh" class="homey-button-secondary-shadow" data-i18n="settings.refresh"></button>
+      <button id="copy" class="homey-button-secondary-shadow" data-i18n="settings.copy"></button>
+    </div>
+    <pre id="log"></pre>
+  </section>
 
   <script type="text/javascript">
     function onHomeyReady(Homey) {
-      var logEl = document.getElementById('log');
-      var sizeEl = document.getElementById('size');
-      var enabledEl = document.getElementById('enabled');
+      var $ = function (id) { return document.getElementById(id); };
       var lastText = '';
 
       function kb(bytes) { return Math.round(bytes / 1024) + ' kB'; }
+      function fail(err) { Homey.alert(err && err.message ? err.message : String(err)); }
 
-      function render(res) {
-        lastText = res.text || '';
-        enabledEl.checked = res.enabled;
-        sizeEl.textContent = Homey.__('settings.size', { size: kb(res.size), max: kb(res.maxSize) });
-        logEl.innerHTML = '';
-        if (!lastText.trim()) {
-          logEl.textContent = Homey.__('settings.empty');
-          return;
-        }
-        lastText.trim().split('\n').forEach(function (line) {
-          var div = document.createElement('div');
-          if (line.indexOf(' ERROR ') !== -1) div.className = 'ERROR';
-          div.textContent = line;
-          logEl.appendChild(div);
-        });
-        logEl.scrollTop = logEl.scrollHeight;
-      }
-
-      function load() {
-        Homey.api('GET', '/log', null, function (err, res) {
-          if (err) return Homey.alert(err.message || String(err));
-          render(res);
-        });
-      }
-
-      enabledEl.addEventListener('change', function () {
-        Homey.set('logEnabled', enabledEl.checked, function (err) {
-          if (err) Homey.alert(err.message || String(err));
+      // ---------- tabs ----------
+      var loaders = {};
+      document.querySelectorAll('.tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var name = tab.getAttribute('data-tab');
+          document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+          document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + name); });
+          if (loaders[name]) loaders[name]();
         });
       });
 
-      document.getElementById('refresh').addEventListener('click', load);
+      // ---------- radios ----------
+      function row(dl, label, value) {
+        if (value === null || value === undefined || value === '') return;
+        var dt = document.createElement('dt');
+        dt.textContent = Homey.__(label);
+        var dd = document.createElement('dd');
+        dd.textContent = value;
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      }
 
-      document.getElementById('copy').addEventListener('click', function () {
+      function loadRadios() {
+        Homey.api('GET', '/status', null, function (err, radios) {
+          if (err) return fail(err);
+          var box = $('radios');
+          box.innerHTML = '';
+          if (!radios || !radios.length) {
+            var p = document.createElement('p');
+            p.className = 'hint';
+            p.textContent = Homey.__('settings.radios_empty');
+            box.appendChild(p);
+            return;
+          }
+          radios.forEach(function (r) {
+            var card = document.createElement('div');
+            card.className = 'radio';
+            var head = document.createElement('div');
+            head.className = 'radio-head';
+            var dot = document.createElement('span');
+            var status;
+            if (!r.available) { dot.className = 'dot'; status = Homey.__('settings.offline'); }
+            else if (r.on) { dot.className = 'dot on'; status = Homey.__('settings.on'); }
+            else { dot.className = 'dot standby'; status = Homey.__('settings.standby'); }
+            var name = document.createElement('span');
+            name.textContent = r.name;
+            head.appendChild(dot);
+            head.appendChild(name);
+            card.appendChild(head);
+
+            var dl = document.createElement('dl');
+            row(dl, 'settings.status', status);
+            row(dl, 'settings.ip', r.ip);
+            if (r.available && r.on) {
+              row(dl, 'settings.source', r.source);
+              row(dl, 'settings.playing', r.playing);
+            }
+            row(dl, 'settings.firmware', r.firmware);
+            row(dl, 'settings.radio_id', r.radioId);
+            card.appendChild(dl);
+            box.appendChild(card);
+          });
+        });
+      }
+      loaders.radios = loadRadios;
+      $('radios-refresh').addEventListener('click', loadRadios);
+
+      // ---------- settings ----------
+      function loadOptions() {
+        Homey.api('GET', '/log', null, function (err, res) {
+          if (err) return fail(err);
+          $('enabled').checked = res.enabled;
+          $('size').textContent = Homey.__('settings.size', { size: kb(res.size), max: kb(res.maxSize) });
+        });
+      }
+      loaders.options = loadOptions;
+
+      $('enabled').addEventListener('change', function () {
+        Homey.set('logEnabled', $('enabled').checked, function (err) { if (err) fail(err); });
+      });
+
+      $('clear').addEventListener('click', function () {
+        Homey.confirm(Homey.__('settings.confirm_clear'), 'warning', function (err, yes) {
+          if (err || !yes) return;
+          Homey.api('DELETE', '/log', null, function (err2) {
+            if (err2) return fail(err2);
+            loadOptions();
+          });
+        });
+      });
+
+      // ---------- log ----------
+      function loadLog() {
+        Homey.api('GET', '/log', null, function (err, res) {
+          if (err) return fail(err);
+          var logEl = $('log');
+          lastText = res.text || '';
+          logEl.innerHTML = '';
+          if (!lastText.trim()) {
+            logEl.textContent = Homey.__('settings.empty');
+            return;
+          }
+          lastText.trim().split('\n').forEach(function (line) {
+            var div = document.createElement('div');
+            if (line.indexOf(' ERROR ') !== -1) div.className = 'ERROR';
+            div.textContent = line;
+            logEl.appendChild(div);
+          });
+          logEl.scrollTop = logEl.scrollHeight;
+        });
+      }
+      loaders.log = loadLog;
+      $('refresh').addEventListener('click', loadLog);
+
+      $('copy').addEventListener('click', function () {
         var btn = this;
         var done = function () {
           btn.textContent = Homey.__('settings.copied');
@@ -98,7 +210,7 @@
           navigator.clipboard.writeText(lastText).then(done).catch(function () {});
         } else {
           var range = document.createRange();
-          range.selectNodeContents(logEl);
+          range.selectNodeContents($('log'));
           var sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
@@ -107,17 +219,7 @@
         }
       });
 
-      document.getElementById('clear').addEventListener('click', function () {
-        Homey.confirm(Homey.__('settings.confirm_clear'), 'warning', function (err, yes) {
-          if (err || !yes) return;
-          Homey.api('DELETE', '/log', null, function (err2) {
-            if (err2) return Homey.alert(err2.message || String(err2));
-            load();
-          });
-        });
-      });
-
-      load();
+      loadRadios();
       Homey.ready();
     }
   </script>

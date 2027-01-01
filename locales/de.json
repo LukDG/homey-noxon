@@ -45,6 +45,19 @@
     "clear": "Löschen",
     "confirm_clear": "Protokoll löschen?",
     "empty": "Das Protokoll ist leer.",
-    "size": "__size__ von __max__ belegt; die ältesten Zeilen werden automatisch entfernt."
+    "size": "__size__ von __max__ belegt; die ältesten Zeilen werden automatisch entfernt.",
+    "tab_radios": "Radios",
+    "tab_settings": "Einstellungen",
+    "tab_log": "Protokoll",
+    "radios_empty": "Noch keine Radios hinzugefügt. Füge dein Noxon über Geräte hinzu.",
+    "status": "Status",
+    "on": "Ein",
+    "standby": "Standby",
+    "offline": "Nicht erreichbar",
+    "ip": "IP-Adresse",
+    "source": "Quelle",
+    "playing": "Spielt",
+    "firmware": "Firmware",
+    "radio_id": "Radio-ID"
   }
 }

@@ -45,6 +45,19 @@
     "clear": "Effacer",
     "confirm_clear": "Effacer le journal ?",
     "empty": "Le journal est vide.",
-    "size": "__size__ sur __max__ utilisés ; les lignes les plus anciennes sont supprimées automatiquement."
+    "size": "__size__ sur __max__ utilisés ; les lignes les plus anciennes sont supprimées automatiquement.",
+    "tab_radios": "Radios",
+    "tab_settings": "Réglages",
+    "tab_log": "Journal",
+    "radios_empty": "Aucune radio ajoutée. Ajoutez votre Noxon via Appareils.",
+    "status": "État",
+    "on": "Allumée",
+    "standby": "Veille",
+    "offline": "Injoignable",
+    "ip": "Adresse IP",
+    "source": "Source",
+    "playing": "En lecture",
+    "firmware": "Firmware",
+    "radio_id": "ID de la radio"
   }
 }

@@ -45,6 +45,19 @@
     "clear": "Wyczyść",
     "confirm_clear": "Wyczyścić dziennik?",
     "empty": "Dziennik jest pusty.",
-    "size": "Użyto __size__ z __max__; najstarsze wiersze są usuwane automatycznie."
+    "size": "Użyto __size__ z __max__; najstarsze wiersze są usuwane automatycznie.",
+    "tab_radios": "Radia",
+    "tab_settings": "Ustawienia",
+    "tab_log": "Dziennik",
+    "radios_empty": "Nie dodano jeszcze radia. Dodaj swoje Noxon w sekcji Urządzenia.",
+    "status": "Stan",
+    "on": "Włączone",
+    "standby": "Czuwanie",
+    "offline": "Nieosiągalne",
+    "ip": "Adres IP",
+    "source": "Źródło",
+    "playing": "Odtwarzane",
+    "firmware": "Oprogramowanie",
+    "radio_id": "ID radia"
   }
 }

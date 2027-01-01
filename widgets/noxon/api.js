@@ -2,10 +2,10 @@
 
 function findDevice(homey, id) {
   const devices = homey.drivers.getDriver('radio').getDevices();
-  if (!devices.length) throw new Error('No Noxon radio added yet');
+  if (!devices.length) throw new Error(homey.__('settings.radios_empty'));
   if (!id) return devices[0];
   const device = devices.find(d => String(d.getData().id) === String(id));
-  if (!device) throw new Error('Radio not found');
+  if (!device) throw new Error(homey.__('error.unreachable'));
   return device;
 }
 

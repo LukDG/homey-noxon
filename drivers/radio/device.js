@@ -140,10 +140,12 @@ class NoxonDevice extends Homey.Device {
       const max = Math.max(1, this._volumeSteps - 1);
       const raw = Math.round(Math.min(1, Math.max(0, value)) * max);
       await this.api.set('netRemote.sys.audio.volume', raw);
+      this._notifyWidget();
     });
 
     this.registerCapabilityListener('volume_mute', async value => {
       await this.api.set('netRemote.sys.audio.mute', value ? 1 : 0);
+      this._notifyWidget();
     });
 
     this.registerCapabilityListener('speaker_playing', async value => {
@@ -219,7 +221,10 @@ class NoxonDevice extends Homey.Device {
       if (this._dabScanning) await this._pollDabScan();
 
       this._failures = 0;
-      if (!this.getAvailable()) await this.setAvailable();
+      if (!this.getAvailable()) {
+        await this.setAvailable();
+        this._notifyWidget();
+      }
     } catch (err) {
       this._failures++;
       this.error(`Poll failed (${this._failures}):`, err.message);
@@ -233,6 +238,7 @@ class NoxonDevice extends Homey.Device {
           ? this.homey.__('error.wrong_pin')
           : this.homey.__('error.unreachable');
         await this.setUnavailable(msg).catch(this.error);
+        this._notifyWidget();
       }
       throw err;
     } finally {
@@ -252,6 +258,7 @@ class NoxonDevice extends Homey.Device {
     if (modeKey !== this._lastModeKey) {
       const first = this._lastModeKey === null;
       this._lastModeKey = modeKey;
+      this._notifyWidget();
       if (!first) {
         this.homey.flow.getDeviceTriggerCard('source_changed')
           .trigger(this, { source: mode ? mode.label : `Mode ${modeKey}` })
@@ -261,7 +268,11 @@ class NoxonDevice extends Homey.Device {
 
     if (type === 'fm') {
       const khz = await this.api.get('netRemote.play.frequency').catch(() => null);
-      if (khz) this._frequency = Math.round(khz / 10) / 100;
+      const mhz = khz ? Math.round(khz / 10) / 100 : null;
+      if (mhz && mhz !== this._frequency) {
+        this._frequency = mhz;
+        this._notifyWidget();
+      }
     }
 
     const status = await this.api.get('netRemote.play.status').catch(() => null);
@@ -312,6 +323,17 @@ class NoxonDevice extends Homey.Device {
     if (!this.hasCapability(cap)) return;
     if (this.getCapabilityValue(cap) === value) return;
     await this.setCapabilityValue(cap, value).catch(this.error);
+    this._notifyWidget();
+  }
+
+  /** Tell open dashboard widgets that something changed (several changes = one event). */
+  _notifyWidget() {
+    this.homey.clearTimeout(this._notifyTimer);
+    this._notifyTimer = this.homey.setTimeout(() => {
+      try {
+        Promise.resolve(this.homey.api.realtime('noxon_state', { id: String(this.getData().id) })).catch(() => {});
+      } catch (err) { /* nobody listening */ }
+    }, 250);
   }
 
   /* ------------------------------------------------------------------ */
@@ -613,6 +635,22 @@ class NoxonDevice extends Homey.Device {
     return this.api.getPresets();
   }
 
+  /**
+   * Favourites of every source, for the "play favourite" Flow card: [{ key, name, type, source }].
+   * The radio only reports those of the active source, the others come from the last time they played.
+   */
+  async getAllFavourites() {
+    const modes = await this.getModes().catch(() => []);
+    const all = [];
+    for (const type of PRESET_TYPES) {
+      const mode = modes.find(m => modeType(m) === type);
+      for (const p of this.getStoreValue(`presets_${type}`) || []) {
+        all.push({ key: p.key, name: p.name, type, source: mode ? mode.label : type.toUpperCase() });
+      }
+    }
+    return all;
+  }
+
   /** @param {number} number 1-based preset number as shown on the radio */
   async playPreset(number, sourceKey = null) {
     // IR, DAB and FM go through the reliable favourite logic
@@ -706,11 +744,12 @@ class NoxonDevice extends Homey.Device {
     await this.api.set('netRemote.nav.action.dabScan', 1);
     this._dabScanning = true;
     this._dabScanStarted = Date.now();
+    this._notifyWidget();
   }
 
   async _pollDabScan() {
-    const scanning = await this.api.get('netRemote.nav.action.dabScan').catch(() => 0);
-    // safety stop after 5 minutes
+    // no answer = ask again at the next poll; safety stop after 5 minutes
+    const scanning = await this.api.get('netRemote.nav.action.dabScan').catch(() => 1);
     if (scanning === 1 && Date.now() - this._dabScanStarted < 5 * 60 * 1000) return;
     this._dabScanning = false;
     let count = 0;
@@ -722,6 +761,7 @@ class NoxonDevice extends Homey.Device {
       this.error('Reading DAB list after scan failed:', err.message);
     }
     this.log(`DAB scan finished, ${count} stations`);
+    this._notifyWidget();
     this.homey.flow.getDeviceTriggerCard('dab_scan_finished')
       .trigger(this, { stations: count })
       .catch(this.error);
@@ -730,6 +770,21 @@ class NoxonDevice extends Homey.Device {
   /* ------------------------------------------------------------------ */
   /* Dashboard widget                                                   */
   /* ------------------------------------------------------------------ */
+
+  /** Overview for the "Radios" tab on the app settings page. */
+  getSettingsInfo() {
+    const mode = (this._modes || []).find(m => m.key === this._lastModeKey);
+    return {
+      name: this.getName(),
+      ip: this.getSetting('ip'),
+      available: this.getAvailable(),
+      on: this.getCapabilityValue('onoff'),
+      source: mode ? mode.label : null,
+      playing: this.getCapabilityValue('speaker_artist') || null,
+      firmware: this.getStoreValue('version') || null,
+      radioId: String(this.getData().id),
+    };
+  }
 
   async getWidgetState() {
     let modes = [];
@@ -747,6 +802,7 @@ class NoxonDevice extends Homey.Device {
       artist: this.getCapabilityValue('speaker_artist'),
       modeKey: this._lastModeKey,
       modeType: this.getCapabilityValue('noxon_mode'),
+      favourite: this._activeFavourite(),
       frequency: this._frequency ?? null,
       dabScanning: this._dabScanning,
       modes,
@@ -754,12 +810,24 @@ class NoxonDevice extends Homey.Device {
   }
 
   async getWidgetLists() {
-    const presets = await this.getPresets().catch(() => []);
+    // use what we already know; asking the radio again would disturb its menu
+    const type = this.getCapabilityValue('noxon_mode');
+    const known = PRESET_TYPES.includes(type) ? this.getStoreValue(`presets_${type}`) : null;
+    const presets = known || await this.getPresets().catch(() => []);
     let stations = [];
-    if (this.getCapabilityValue('noxon_mode') === 'dab') {
-      stations = await this.getDabStations().catch(() => this.getStoreValue('dabStations') || []);
+    if (type === 'dab') {
+      stations = this.getStoreValue('dabStations') || [];
+      if (!stations.length) stations = await this.getDabStations().catch(() => []);
     }
     return { modeKey: this._lastModeKey, presets, stations };
+  }
+
+  /** Number of the selected favourite on the active source, or null. */
+  _activeFavourite() {
+    const type = this.getCapabilityValue('noxon_mode');
+    if (!PRESET_TYPES.includes(type)) return null;
+    const value = this.getCapabilityValue(`noxon_preset_${type}`);
+    return value ? Number(value.slice(1)) : null;
   }
 
   async widgetAction(action, value) {
@@ -805,6 +873,7 @@ class NoxonDevice extends Homey.Device {
   onDeleted() {
     this.homey.clearInterval(this._pollTimer);
     this.homey.clearTimeout(this._quickPoll);
+    this.homey.clearTimeout(this._notifyTimer);
   }
 
   onUninit() {

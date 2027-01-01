@@ -1,4 +1,19 @@
 {
+  "2027.101.0": {
+    "en": "The widget now updates instantly, the Flow card for favourites switches to the right source by itself, and the app settings show an overview of your radios.",
+    "nl": "De widget werkt nu meteen bij, de Flow-kaart voor favorieten schakelt zelf naar de juiste bron, en de app-instellingen tonen een overzicht van je radio's.",
+    "de": "Das Widget aktualisiert sich jetzt sofort, die Flow-Karte für Favoriten wechselt selbst zur richtigen Quelle, und die App-Einstellungen zeigen eine Übersicht deiner Radios.",
+    "fr": "Le widget se met à jour instantanément, la carte Flow des favoris passe d'elle-même à la bonne source et les réglages de l'app affichent un aperçu de vos radios.",
+    "it": "Il widget ora si aggiorna all'istante, la scheda Flow dei preferiti passa da sola alla sorgente giusta e le impostazioni dell'app mostrano una panoramica delle tue radio.",
+    "sv": "Widgeten uppdateras nu direkt, Flow-kortet för favoriter byter själv till rätt källa och appens inställningar visar en översikt över dina radioapparater.",
+    "no": "Widgeten oppdateres nå med en gang, Flow-kortet for favoritter bytter selv til riktig kilde, og appens innstillinger viser en oversikt over radioene dine.",
+    "es": "El widget se actualiza al instante, la tarjeta de Flow de favoritos cambia sola a la fuente correcta y los ajustes de la app muestran un resumen de tus radios.",
+    "da": "Widgetten opdateres nu med det samme, Flow-kortet til favoritter skifter selv til den rigtige kilde, og appens indstillinger viser en oversigt over dine radioer.",
+    "ru": "Виджет теперь обновляется мгновенно, карточка Flow для избранного сама переключает на нужный источник, а в настройках приложения есть обзор ваших радио.",
+    "pl": "Widżet aktualizuje się teraz natychmiast, karta Flow dla ulubionych sama przełącza na właściwe źródło, a ustawienia aplikacji pokazują przegląd Twoich radioodbiorników.",
+    "ko": "이제 위젯이 즉시 업데이트되고, 즐겨찾기 플로우 카드가 올바른 소스로 자동 전환되며, 앱 설정에서 라디오 현황을 볼 수 있습니다.",
+    "ar": "يتم الآن تحديث الأداة فورًا، وتنتقل بطاقة Flow الخاصة بالمفضلة تلقائيًا إلى المصدر الصحيح، وتعرض إعدادات التطبيق نظرة عامة على أجهزة الراديو لديك."
+  },
   "2026.1127.0": {
     "en": "Favourites tabs for internet radio, DAB+ and FM that switch the source automatically, cover images for DAB+, FM and internet radio, a log on the app settings page, and translations in all Homey languages. Several fixes for choosing favourites.",
     "nl": "Favorietentabbladen voor internetradio, DAB+ en FM die zelf van bron wisselen, hoezen voor DAB+, FM en internetradio, een logboek op de instellingenpagina van de app en vertalingen in alle Homey-talen. Verschillende verbeteringen bij het kiezen van favorieten.",

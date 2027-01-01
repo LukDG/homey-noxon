@@ -45,6 +45,19 @@
     "clear": "Tøm",
     "confirm_clear": "Tømme loggen?",
     "empty": "Loggen er tom.",
-    "size": "__size__ av __max__ brukt; de eldste linjene fjernes automatisk."
+    "size": "__size__ av __max__ brukt; de eldste linjene fjernes automatisk.",
+    "tab_radios": "Radioer",
+    "tab_settings": "Innstillinger",
+    "tab_log": "Logg",
+    "radios_empty": "Ingen radioer lagt til ennå. Legg til Noxon-en din via Enheter.",
+    "status": "Status",
+    "on": "På",
+    "standby": "Standby",
+    "offline": "Kan ikke nås",
+    "ip": "IP-adresse",
+    "source": "Kilde",
+    "playing": "Spiller",
+    "firmware": "Fastvare",
+    "radio_id": "Radio-ID"
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "be.lukdg.noxon",
-  "version": "2026.1127.0",
+  "version": "2027.101.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -50,7 +50,11 @@
     "name": "Luk De Groote",
     "email": "luk@lukdg.be"
   },
-  "support": "https://github.com/LukDG",
+  "support": "https://github.com/LukDG/homey-noxon/issues",
+  "source": "https://github.com/LukDG/homey-noxon",
+  "bugs": {
+    "url": "https://github.com/LukDG/homey-noxon/issues"
+  },
   "tags": {
     "en": [
       "noxon",
@@ -171,6 +175,10 @@
     ]
   },
   "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
     "getLog": {
       "method": "GET",
       "path": "/log"

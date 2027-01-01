@@ -45,6 +45,19 @@
     "clear": "Rensa",
     "confirm_clear": "Rensa loggen?",
     "empty": "Loggen är tom.",
-    "size": "__size__ av __max__ används; de äldsta raderna tas bort automatiskt."
+    "size": "__size__ av __max__ används; de äldsta raderna tas bort automatiskt.",
+    "tab_radios": "Radioapparater",
+    "tab_settings": "Inställningar",
+    "tab_log": "Logg",
+    "radios_empty": "Inga radioapparater tillagda än. Lägg till din Noxon via Enheter.",
+    "status": "Status",
+    "on": "På",
+    "standby": "Standby",
+    "offline": "Går inte att nå",
+    "ip": "IP-adress",
+    "source": "Källa",
+    "playing": "Spelar",
+    "firmware": "Firmware",
+    "radio_id": "Radio-ID"
   }
 }

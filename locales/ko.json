@@ -45,6 +45,19 @@
     "clear": "지우기",
     "confirm_clear": "로그를 지울까요?",
     "empty": "로그가 비어 있습니다.",
-    "size": "__max__ 중 __size__ 사용 중이며, 가장 오래된 줄은 자동으로 삭제됩니다."
+    "size": "__max__ 중 __size__ 사용 중이며, 가장 오래된 줄은 자동으로 삭제됩니다.",
+    "tab_radios": "라디오",
+    "tab_settings": "설정",
+    "tab_log": "로그",
+    "radios_empty": "아직 추가된 라디오가 없습니다. 기기에서 Noxon을 추가하세요.",
+    "status": "상태",
+    "on": "켜짐",
+    "standby": "대기",
+    "offline": "연결할 수 없음",
+    "ip": "IP 주소",
+    "source": "소스",
+    "playing": "재생 중",
+    "firmware": "펌웨어",
+    "radio_id": "라디오 ID"
   }
 }

@@ -37,13 +37,20 @@ class NoxonDriver extends Homey.Driver {
 
     const playPresetNamed = this.homey.flow.getActionCard('play_preset_named');
     playPresetNamed.registerArgumentAutocompleteListener('preset', async (query, args) => {
-      const presets = await args.device.getPresets();
+      const favourites = await args.device.getAllFavourites();
       const q = (query || '').toLowerCase();
-      return presets
-        .filter(p => p.name.toLowerCase().includes(q))
-        .map(p => ({ name: `${p.key + 1}. ${p.name}`, key: p.key }));
+      return favourites
+        .filter(p => `${p.name} ${p.source}`.toLowerCase().includes(q))
+        .map(p => ({
+          name: `${p.key + 1}. ${p.name}`, description: p.source, key: p.key, type: p.type,
+        }));
     });
-    playPresetNamed.registerRunListener(async args => args.device.playPreset(args.preset.key + 1));
+    playPresetNamed.registerRunListener(async args => {
+      const { key, type } = args.preset;
+      // Flows saved before the source was stored use the active source
+      if (type) await args.device.playFavourite(type, key + 1);
+      else await args.device.playPreset(key + 1);
+    });
 
     // FM
     this.homey.flow.getActionCard('tune_fm')

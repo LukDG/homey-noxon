@@ -17,12 +17,12 @@ Roberts, Revo, ...) use the same API and will probably work too.
 - **Flows**
   - Triggers: source changed, DAB scan finished
   - Condition: source is / is not
-  - Actions: select source, play preset (by number or from the list), tune FM frequency,
+  - Actions: select source, play favourite (by number or from the list), tune FM frequency,
     FM seek up/down, play DAB station, start DAB scan
-- **Dashboard widget** with all controls on one tile
+- **Dashboard widget** with all controls on one tile, updated live
 - **No fixed IP address needed**: radios are found via UPnP (SSDP) and recognised by their
   radio ID, so a new DHCP address is picked up automatically
-- **Log** on the app settings page (in memory only, max 256 kB)
+- **App settings page** with an overview of the radios and a log (in memory only, max 256 kB)
 - Translated in all 13 languages Homey supports
 
 ## Development
@@ -32,7 +32,7 @@ homey app run --remote          # run on your Homey Pro
 ```
 
 Edit the files in `.homeycompose/` and the `*.compose.json` files; `app.json` is generated
-by the Homey CLI.
+by the Homey CLI. Releases: see [VERSIONING.md](VERSIONING.md).
 
 ### Test scripts (run from a PC on the same network)
 
